@@ -1,5 +1,6 @@
+import { GallerySlide } from "@/components/internship-gallery";
 import { Icons } from "@/components/icons";
-import { HomeIcon, GalleryVerticalEndIcon, NotebookIcon } from "lucide-react";
+import { HomeIcon, GalleryVerticalEndIcon, NotebookIcon, BriefcaseIcon, FileTextIcon } from "lucide-react";
 
 export const DATA = {
   name: "Gregory Jabido",
@@ -8,10 +9,10 @@ export const DATA = {
   location: "Everett, WA",
   locationLink: "https://www.google.com/maps/place/Everett,+WA",
   description:
-    "Engineering Autonomy for the Final Frontier: Robotics • Astronautics • GN&C • Simulation",
+    "MechE & EECS @ WSU · Robotics, Astronautics, GN&C & Simulation",
   summary:
-    "Roboticist and Aerospace Engineer pursuing a B.S. in Mechanical Engineering with a minor in Electrical Engineering at Washington State University. Interdisciplinary engineer with experience in robotics & mechatronics, autonomous systems, and GN&C, across hardware, software and simulation.",
-  avatarUrl: "/clearshiki.jpg",
+    "Robotics & Astronautics Engineer pursuing a B.S. in Mechanical Engineering with a minor in Electrical Engineering & Computer Science at Washington State University. Interdisciplinary engineer with experience in robotics & mechatronics, autonomous systems, and GN&C, across hardware, software and simulation.",
+  avatarUrl: "/JPL/IMG_6116.jpg",
 
   skills: [
     "Python",
@@ -40,6 +41,7 @@ export const DATA = {
 
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/#experience", icon: BriefcaseIcon, label: "Experience" },
     { href: "/#projects", icon: GalleryVerticalEndIcon, label: "Projects" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
@@ -60,10 +62,28 @@ export const DATA = {
         icon: Icons.linkedin,
         navbar: true,
       },
+      YouTube: {
+        name: "YouTube",
+        url: "https://www.youtube.com/@RACAELUM",
+        icon: Icons.youtube,
+        navbar: true,
+      },
+      Discord: {
+        name: "Discord",
+        url: "https://discord.com/users/YOUR_DISCORD_ID",
+        icon: Icons.discord,
+        navbar: true,
+      },
       Email: {
         name: "Send Email",
         url: "mailto:gregoryjabido@outlook.com",
         icon: Icons.email,
+        navbar: true,
+      },
+      Resume: {
+        name: "Resume",
+        url: "https://drive.google.com/drive/folders/1B9w2koedMc9z3nYPHVZ84QuSqm2tkrBD",
+        icon: FileTextIcon,
         navbar: true,
       },
     },
@@ -73,113 +93,243 @@ export const DATA = {
     {
       company: "NASA Jet Propulsion Laboratory, California Institute of Technology",
       href: "https://www.jpl.nasa.gov/",
-      badges: ["Lunar Robotics","ROS2"],
+      badges: ["Lunar Robotics", "ROS 2", "Nav2", "MoveIt 2"],
       location: "Pasadena, CA",
       title: "Applied Robotic Systems Engineering Intern (Group 358E)",
-      logoUrl: "/jpllogo.jpg",
+      logoUrl: "/jpllogo.png",
       start: "08/2026",
-      end: "Present",
+      end: "12/2026",
       description:
-        "Selected to develop and demonstrate lunar mobility, manipulation, and mobile manipulator capabilities supporting NASA Moon to Mars (M2M) objectives.",
-    },   
+        "Contributed to lunar mobility, manipulation, and mobile-manipulator capabilities supporting NASA's Moon to Mars (M2M) objectives—including technologies slated to fly to the Moon aboard the PROMISE payload—working out of historic Building 82, the original prototyping room for JPL's Mars rovers.\n• Integrated GPS waypoint navigation using the ROS 2 Nav2 stack on a Clearpath Warthog UGV for the HI-RATE project.\n• Designed Mechanical Ground Support Equipment (MGSE) for a Mars Yard robotic demonstration.\n• Validated RKO-LIO and ground-truth odometry to support sim-to-real deployment and testing.\n• Developed bimanual UR10e arm and Robotiq 2F-85 gripper manipulation for autonomous coupler-connecting tasks across Robotics4Power (Arms) and Mars Challenge (Coupler), targeting integration with the HI-RATE UGV.\n• Built preliminary simulation infrastructure using MuJoCo, mjfit, MoveIt 2, and OMPL with gripper-mounted force sensing for force-controlled peg-in-hole latch coupling.",
+      gallery: [
+        {
+          src: "/JPL/HI-RATE.webp",
+          type: "image",
+          alt: "HI-RATE at NASA JPL",
+          caption: "HI-RATE — NASA Jet Propulsion Laboratory",
+          label: "JPL · 01",
+        },
+        {
+          src: "/JPL/IMG_5603.jpg",
+          type: "image",
+          alt: "NASA JPL Mars rover testbed (VSTB)",
+          caption: "NASA Jet Propulsion Laboratory — Group 358E",
+          label: "JPL · 02",
+        },
+        {
+          src: "/JPL/IMG_6671.jpg",
+          type: "image",
+          alt: "Rotorcraft tether test at JPL Mars Yard",
+          caption: "Testing at JPL Mars Yard — Pasadena, CA",
+          label: "JPL · 03",
+        },
+      ] satisfies GallerySlide[],
+    },
     {
       company: "WSU, SIAS Lab, Dr. Hosseinzadeh",
       href: "https://labs.wsu.edu/siaslab/",
-      badges: ["Quadruped Robotics"],
+      badges: ["Quadruped Robotics", "Isaac Sim"],
       location: "Pullman, WA",
       title: "Undergraduate Robotics Research Assistant",
-      logoUrl: "SIASLab.jpg",
+      logoUrl: "/SIASLab.png",
       start: "08/2025",
       end: "Present",
       description:
         "Developing Isaac Sim implementation of HuNavSim for Unitree Go2 quadruped, modeling social intention and enabling safe path planning around people.",
+      gallery: [
+        {
+          src: "/SIAS/wsusiaslab.png",
+          type: "image",
+          alt: "WSU SIAS Lab Unitree Go2 quadruped simulation",
+          caption: "Isaac Sim & HuNavSim — WSU SIAS Lab",
+          label: "SIAS · 01",
+        },
+        {
+          src: "/SIAS/siaslabproject.jpg",
+          type: "image",
+          alt: "SIAS Lab social navigation project",
+          caption: "Social intention modeling & path planning",
+          label: "SIAS · 02",
+        },
+      ] satisfies GallerySlide[],
     },
     {
       company: "Sierra Lobo",
       href: "https://sierralobo.com/",
-      badges: ["Orbital Robotics","ROS2","Isaac Sim"],
+      badges: ["Orbital Robotics", "ROS 2", "Isaac Sim"],
       location: "Milan, OH",
       title: "Robotics Engineering Intern (TDEC – R&D)",
-      logoUrl: "/sierralobo.png",
+      logoUrl: "/sierralobo_nobg.png",
       start: "05/2026",
       end: "08/2026",
       description:
-        "Developed autonomy and simulation workflows for orbital robotics using ROS and Isaac Sim, including HIL programming for a UFACTORY xArm7, CubeSat avionics and thrust-vector control, PCL and odometry-based deployment simulations, and PID/EKF tuning in Python and MATLAB as a continuation of the SSTI project.",
-    },    
+        "Continuation of the SSTI orbital servicing program, advancing autonomy, GN&C, and hardware-in-the-loop workflows for satellite servicing and deployment.\n• Built autonomy and simulation workflows for orbital robotics and satellite servicing operations.\n• Programmed hardware-in-the-loop (HIL) control for a UFACTORY xArm7 and BioGripper.\n• Developed avionics and thrust-vector control (TVC) software for CubeSat attitude and propulsion testing.\n• Created a pick-and-place deployment simulation using odometry and point-cloud (PCL) perception to release CubeSats from a host satellite.\n• Tuned PID gains and EKF parameters in Python and MATLAB Control System Toolbox for CubeSat controls.\n• Contributed to a NASA TechLeap Robotically Manipulated Payload proposal—developing the technical concept, Isaac Sim environment, and Jetson Orin Nano / xArm7 & BioGripper HIL validation for autonomous CubeSat servicing.",
+      gallery: [
+        {
+          src: "/SLI/sierra-lobo-demo.mp4",
+          type: "video",
+          alt: "Sierra Lobo TDEC robotics demo",
+          caption: "Sierra Lobo TDEC — orbital robotics demo",
+          label: "SLI · 01",
+        },
+        {
+          src: "/SLI/spaceroboticscard.mp4",
+          type: "video",
+          alt: "Space robotics orbital simulation timelapse",
+          caption: "Space robotics orbital sim (6× timelapse · 1 min)",
+          label: "SLI · 02",
+        },
+        {
+          src: "/SLI/deputyRPOcontrol0.mp4",
+          type: "video",
+          alt: "Deputy RPO control simulation",
+          caption: "Deputy rendezvous & proximity operations (RPO) control",
+          label: "SLI · 03",
+        },
+      ] satisfies GallerySlide[],
+    },
     {
       company: "Sierra Lobo",
       href: "https://sierralobo.com/",
-      badges: ["Orbital Robotics","ROS2","Isaac Sim"],
+      badges: ["Orbital Robotics", "ROS 2", "Isaac Sim"],
       location: "Milan, OH",
-      title: "Robotics Engineering Intern (TDEC – R&D) | Part Time",
-      logoUrl: "/sierralobo.png",
+      title: "Robotics Engineering Intern (TDEC – R&D)",
+      logoUrl: "/sierralobo_nobg.png",
       start: "01/2026",
       end: "06/2026",
       description:
-        "Developed ROS 2 and Isaac Sim environments for orbital robotics, satellite servicing, and on-orbit assembly, incorporating Clohessy Wiltshire orbital propagation with an RK4 solver, NVIDIA Lula inverse kinematics for autonomous manipulation, and RCS thrust vectoring logic for spacecraft GNC testing as part of SSTI, a joint U.S. Space Force and Ohio university satellite-servicing program.",
+        "Part of SSTI, a joint U.S. Space Force and Ohio university program focused on autonomous on-orbit satellite servicing.\n• Built ROS 2 and Isaac Sim simulation environments for orbital robotics, satellite servicing, and on-orbit assembly.\n• Engineered a Clohessy–Wiltshire orbital propagation and control framework using a Runge–Kutta 4 (RK4) ODE solver for LEO CubeSat operations.\n• Implemented robotic arm kinematics and motion planning with NVIDIA Lula inverse kinematics (IK) for autonomous on-orbit manipulation.\n• Designed reaction control system (RCS) thrust-vectoring control logic for spacecraft attitude guidance, navigation, and control (GN&C) testing.",
+      gallery: [
+        {
+          src: "/SLI/2026-03-14-03_46_48.448318124.mp4",
+          type: "video",
+          alt: "SSTI orbital robotics simulation",
+          caption: "ROS 2 & Isaac Sim orbital robotics — March 2026",
+          label: "SSTI · 01",
+        },
+      ] satisfies GallerySlide[],
     },
     {
       company: "UF, RISING Lab, Dr. Sandip Ray",
       href: "https://sandip.ece.ufl.edu/rising-lab/",
-      badges: ["ROS2", "Gazebo", "CV"],
+      badges: ["ROS 2", "Gazebo", "CV"],
       location: "Gainesville, FL",
-      title: "Undergraduate Robotics Research Intern | SURF Fellowship",
-      logoUrl: "RISINGlab.jpg",
+      title: "Undergraduate Robotics Research Intern",
+      logoUrl: "/RISINGlab.png",
       start: "05/2025",
       end: "08/2025",
       description:
         "Built ROS2/Gazebo AV testbed; lane following & traffic-sign detection (OpenCV, YOLOv8, PID, Kalman Filter); embedded integration on RPi4 and custom drivers.",
-    },
-    {
-      company: "Amazon, PAE2",
-      href: "https://www.amazon.com",
-      badges: ["Top 100 NA"],
-      location: "Arlington, WA",
-      title: "Fulfillment Associate | Seasonal",
-      logoUrl: "/amazon.png",
-      start: "06/2024",
-      end: "08/2024",
-      description:
-        "Ranked top 10 at PAE2 and top 100 in North America (Season 25) for speed & accuracy.",
+      gallery: [
+        {
+          src: "/UF/explorationplatform.jpg",
+          type: "image",
+          alt: "PiCar-X autonomous vehicle testbed",
+          caption: "ROS 2 / Gazebo AV testbed — UF RISING Lab",
+          label: "UF · 01",
+        },
+        {
+          src: "/UF/visualtuning.mp4",
+          type: "video",
+          alt: "Visual tuning demo for lane and sign detection",
+          caption: "Computer vision & lane-following visual tuning",
+          label: "UF · 02",
+        },
+        {
+          src: "/UF/IMG_0718.jpg",
+          type: "image",
+          alt: "UF RISING Lab hardware testing",
+          caption: "Hardware & perception integration — Gainesville, FL",
+          label: "UF · 03",
+        },
+      ] satisfies GallerySlide[],
     },
   ],
 
-  extracurricular:[
+  extracurricular: [
     {
       company: "Palouse RoboSub",
       href: "https://robosub.eecs.wsu.edu/",
-      badges: ["AUV/ROV", "ROS2"],
+      badges: ["AUV/ROV", "ROS 2"],
       location: "Pullman, WA",
       title: "Autonomy & Simulation Lead",
-      logoUrl: "palouserobosub.jpg",
+      logoUrl: "/palouserobosub.png",
       start: "01/2024",
       end: "Present",
       description:
         "Led development of GNCea: Gazebo Harmonic AUV/ROV simulator with custom C++ plugins (thrust allocation, buoyancy, hydrodynamic drag), 6-DOF teleop, and autonomy.",
+      gallery: [
+        {
+          src: "/RS/guppyF26underwater.jpg",
+          type: "image",
+          alt: "Guppy AUV underwater testing",
+          caption: "Guppy AUV underwater run — RoboSub 2026",
+          label: "RS · 01",
+        },
+        {
+          src: "/RS/IMG_4700.mp4",
+          type: "video",
+          alt: "Palouse RoboSub pool testing video",
+          caption: "Guppy AUV pool test footage",
+          label: "RS · 02",
+        },
+        {
+          src: "/RS/RS26participationcert.jpg",
+          type: "image",
+          alt: "RoboSub 2026 participation certificate",
+          caption: "2026 RoboNation RoboSub Competition — 23rd of 58 teams",
+          label: "RS · 03",
+        },
+      ] satisfies GallerySlide[],
     },
     {
       company: "WSU Robotics Club",
       href: "https://robotics.wsu.edu/",
-      badges: ["Quadruped Robotics", "ROS1"],
+      badges: ["Quadruped Robotics", "ROS 1"],
       location: "Pullman, WA",
       title: "CS Team Member",
-      logoUrl: "arm_logo.png",
+      logoUrl: "/arm_logo.png",
       start: "01/2025",
       end: "Present",
       description:
         "Developed a prototype quadruped inverse kinematics system using the MIT CHAMP/CHVMP gait framework and prototyped PPO-based standing and walking policies in MuJoCo.",
+      gallery: [
+        {
+          src: "/WSURoboticsClub/MARSHALLE1-WALK1.mp4",
+          type: "video",
+          alt: "Quadruped walking demo (MARSHALLE1)",
+          caption: "MARSHALLE1 quadruped walking test",
+          label: "WSU · 01",
+        },
+        {
+          src: "/WSURoboticsClub/IMG_1759.mp4",
+          type: "video",
+          alt: "WSU Robotics Club quadruped test",
+          caption: "Hardware testing & gait validation",
+          label: "WSU · 02",
+        },
+      ] satisfies GallerySlide[],
     },
     {
       company: "NASA L'SPACE Mission Concept Academy (Team 27 Venera Nova)",
       href: "https://www.lspace.asu.edu/",
-      badges: ["CDH", "Technical Writing",],
+      badges: ["CDH", "Technical Writing"],
       location: "Remote",
       title: "Command & Data Handling (CDH) Engineer",
-      logoUrl: "lspace.png",
+      logoUrl: "/lspace.png",
       start: "12/2024",
       end: "05/2025",
       description:
         "Designed CDH subsystem, ran trade studies, and developed Siemens NX CAD for a robotic space mission through SDR (System/Software Definition Review), PDR (Preliminary Design Review) and CDR (Critical Design Review).",
+      gallery: [
+        {
+          src: "/LSPACE/lspacecompletion.jpg",
+          type: "image",
+          alt: "NASA L'SPACE Mission Concept Academy completion certificate",
+          caption: "Team 27 Venera Nova — Mission Concept Academy completion",
+          label: "L'SPACE · 01",
+        },
+      ] satisfies GallerySlide[],
     },
   ],
 
@@ -187,7 +337,7 @@ export const DATA = {
     {
       school: "Washington State University",
       href: "https://wsu.edu/",
-      degree: "BSME - Robotics & Autonomous Systems | Minor in Electrical Engineering",
+      degree: "BSME - Bachelor of Science Mechanical Engineering\nMinor in Electrical Engineering & Computer Science\nRobotics & Autonomous Systems",
       logoUrl: "/wsu.png",
       start: "2023",
       end: "2028",
@@ -223,6 +373,7 @@ export const DATA = {
         },
       ],
         image: "/guppy.png",
+        transparentImage: true,
         video:
           "",
     },
@@ -250,6 +401,7 @@ export const DATA = {
         },
       ],
       image: "/gncealogo.png",
+      transparentImage: true,
       video: "",
     },
     {
@@ -275,68 +427,84 @@ export const DATA = {
       ],
       image: "/car.png",
       video: "",
-    },
-    {
-      title: "Camera Sensor Attack Testbed",
-      href: "https://github.com/sangregoriokimpo/Ackermann-Geometry-Lane-Follower", 
-      dates: "May 2025 – Aug 2025",
-      active: true,
-      description:
-        "PiCar-X/RPi4 vision-only AV testbed with dual-lane pipelines (HSV, Canny/Hough), YOLO sign detection, PID + Kalman Filter control, and live telemetry to study reflective/blinding/spoofing attacks and mitigations.",
-      technologies: [
-        "Python",
-        "OpenCV",
-        "YOLOv8",
-        "Raspberry Pi 4",
-        "PiCar-X",
-        "Label Studio",
-      ],
-      links: [
+      slides: [
         {
-          type: "Source",
-          href: "https://github.com/sangregoriokimpo/Ackermann-Geometry-Lane-Follower",
-          icon: <Icons.github className="size-3" />,
+          src: "/car.png",
+          type: "image",
+          alt: "F1Tenth autonomous racing vehicle",
+          caption: "ROS 2 Humble F1Tenth Ackermann stack",
+          label: "F1TENTH · 01",
         },
-      ],
-      image: "/explorationplatform.jpg",
-      video: "",
-    },
-    {
-      title: "React Chess Engine",
-      href: "https://github.com/sangregoriokimpo/chess-app/tree/master", 
-      dates: "May 2025",
-      active: true,
-      description:
-        "Interactive chess engine with full rule enforcement (promotion, en passant, check detection) and OOP move validation via a centralized Referee; drag-and-drop UI.",
-      technologies: ["TypeScript", "React", "HTML5 Canvas", "CSS Modules"],
-      links: [
         {
-          type: "Source",
-          href: "https://github.com/sangregoriokimpo/chess-app/tree/master",
-          icon: <Icons.github className="size-3" />,
+          src: "/testrunfull-web.mp4",
+          type: "video",
+          alt: "F1Tenth full test run",
+          caption: "Full autonomous test run",
+          label: "F1TENTH · 02",
         },
-      ],
-      image: "/chessapp.png",
-      video: "",
+      ] satisfies GallerySlide[],
     },
-    {
-      title: "A* Path Planning Simulation",
-      href: "https://github.com/sangregoriokimpo/A-Star-Path-Planning-Simulation", 
-      dates: "June 2025",
-      active: false,
-      description:
-        "Grid-based A* simulator in Python showcasing shortest-path computation, obstacle avoidance, and heuristic search.",
-      technologies: ["Python", "Pygame", "OOP"],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/sangregoriokimpo/A-Star-Path-Planning-Simulation",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/astar.png",
-      video: "",
-    },
+    // {
+    //   title: "Camera Sensor Attack Testbed",
+    //   href: "https://github.com/sangregoriokimpo/Ackermann-Geometry-Lane-Follower", 
+    //   dates: "May 2025 – Aug 2025",
+    //   active: true,
+    //   description:
+    //     "PiCar-X/RPi4 vision-only AV testbed with dual-lane pipelines (HSV, Canny/Hough), YOLO sign detection, PID + Kalman Filter control, and live telemetry to study reflective/blinding/spoofing attacks and mitigations.",
+    //   technologies: [
+    //     "Python",
+    //     "OpenCV",
+    //     "YOLOv8",
+    //     "Raspberry Pi 4",
+    //     "PiCar-X",
+    //     "Label Studio",
+    //   ],
+    //   links: [
+    //     {
+    //       type: "Source",
+    //       href: "https://github.com/sangregoriokimpo/Ackermann-Geometry-Lane-Follower",
+    //       icon: <Icons.github className="size-3" />,
+    //     },
+    //   ],
+    //   image: "/UF/explorationplatform.jpg",
+    //   video: "",
+    // },
+    // {
+    //   title: "React Chess Engine",
+    //   href: "https://github.com/sangregoriokimpo/chess-app/tree/master", 
+    //   dates: "May 2025",
+    //   active: true,
+    //   description:
+    //     "Interactive chess engine with full rule enforcement (promotion, en passant, check detection) and OOP move validation via a centralized Referee; drag-and-drop UI.",
+    //   technologies: ["TypeScript", "React", "HTML5 Canvas", "CSS Modules"],
+    //   links: [
+    //     {
+    //       type: "Source",
+    //       href: "https://github.com/sangregoriokimpo/chess-app/tree/master",
+    //       icon: <Icons.github className="size-3" />,
+    //     },
+    //   ],
+    //   image: "/chessapp.png",
+    //   video: "",
+    // },
+    // {
+    //   title: "A* Path Planning Simulation",
+    //   href: "https://github.com/sangregoriokimpo/A-Star-Path-Planning-Simulation", 
+    //   dates: "June 2025",
+    //   active: false,
+    //   description:
+    //     "Grid-based A* simulator in Python showcasing shortest-path computation, obstacle avoidance, and heuristic search.",
+    //   technologies: ["Python", "Pygame", "OOP"],
+    //   links: [
+    //     {
+    //       type: "Source",
+    //       href: "https://github.com/sangregoriokimpo/A-Star-Path-Planning-Simulation",
+    //       icon: <Icons.github className="size-3" />,
+    //     },
+    //   ],
+    //   image: "/astar.png",
+    //   video: "",
+    // },
     {
       title: "Verilog Stopwatch & Calculator",
       href: "https://github.com/sangregoriokimpo/EE214", 

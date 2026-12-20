@@ -34,3 +34,13 @@ yarn-error.log*
 next-env.d.ts
 
 public/IMG_4700.mp4
+
+# raw/uncompressed media originals (web-optimized versions are tracked instead)
+public/spacerobotics.mp4
+public/spacerobotics-web.mp4
+public/testrunfull.mp4
+public/RS/IMG_4700.MOV
+public/**/*.HEIC
+public/**/*.heic
+public/**/*.mov
+public/**/*.MOV

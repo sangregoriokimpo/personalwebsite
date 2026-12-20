@@ -41,21 +41,24 @@ export const ResumeCard = ({
   };
 
   const cardContent = (
-    <Card className="flex">
+    <Card className="flex bg-transparent p-2 transition-colors hover:bg-foreground/[0.03] dark:hover:bg-white/[0.03]">
       <div className="flex-none">
-        <Avatar className="border size-12 m-auto bg-muted-background dark:bg-foreground">
+        <Avatar className="size-14 m-auto rounded-none bg-transparent">
           <AvatarImage
             src={logoUrl}
             alt={altText}
-            className="object-contain"
+            className={cn(
+              "object-contain",
+              logoUrl.includes("lspace") && "dark:invert"
+            )}
           />
           <AvatarFallback>{altText[0]}</AvatarFallback>
         </Avatar>
       </div>
       <div className="flex-grow ml-4 items-center flex-col group">
         <CardHeader>
-          <div className="flex items-center justify-between gap-x-2 text-base">
-            <h3 className="inline-flex gap-x-1 items-center justify-center font-semibold leading-none text-xs sm:text-sm">
+          <div className="flex items-start justify-between gap-x-3 text-base">
+            <h3 className="inline-flex flex-wrap gap-x-1 items-center font-semibold leading-snug text-xs sm:text-sm">
               {title}
               {badges && (
                 <span className="inline-flex gap-x-1">
@@ -77,11 +80,15 @@ export const ResumeCard = ({
                 )}
               />
             </h3>
-            <div className="text-xs sm:text-sm tabular-nums text-muted-foreground text-right">
+            <div className="shrink-0 whitespace-nowrap text-xs tabular-nums text-muted-foreground text-right">
               {period}
             </div>
           </div>
-          {subtitle && <div className="font-sans text-xs">{subtitle}</div>}
+          {subtitle && (
+            <div className="mt-1 whitespace-pre-line font-sans text-xs leading-relaxed text-muted-foreground">
+              {subtitle}
+            </div>
+          )}
         </CardHeader>
         {description && (
           <motion.div

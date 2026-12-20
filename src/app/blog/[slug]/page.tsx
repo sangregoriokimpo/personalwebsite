@@ -1,7 +1,9 @@
 import { getBlogPosts, getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import { formatDate } from "@/lib/utils";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -17,15 +19,17 @@ export async function generateMetadata({
     slug: string;
   };
 }): Promise<Metadata | undefined> {
-  let post = await getPost(params.slug);
+  const post = await getPost(params.slug);
 
-  let {
+  const {
     title,
     publishedAt: publishedTime,
     summary: description,
     image,
   } = post.metadata;
-  let ogImage = image ? `${DATA.url}${image}` : `${DATA.url}/og?title=${title}`;
+  const ogImage = image
+    ? `${DATA.url}${image}`
+    : `${DATA.url}/og?title=${title}`;
 
   return {
     title,
@@ -36,11 +40,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime,
       url: `${DATA.url}/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
+      images: [{ url: ogImage }],
     },
     twitter: {
       card: "summary_large_image",
@@ -58,14 +58,14 @@ export default async function Blog({
     slug: string;
   };
 }) {
-  let post = await getPost(params.slug);
+  const post = await getPost(params.slug);
 
   if (!post) {
     notFound();
   }
 
   return (
-    <section id="blog">
+    <section id="blog" className="mx-auto max-w-3xl space-y-5">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -88,20 +88,37 @@ export default async function Blog({
           }),
         }}
       />
-      <h1 className="title font-medium text-2xl tracking-tighter max-w-[650px]">
-        {post.metadata.title}
-      </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm max-w-[650px]">
-        <Suspense fallback={<p className="h-5" />}>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            {formatDate(post.metadata.publishedAt)}
-          </p>
-        </Suspense>
+
+      <Link
+        href="/blog"
+        className="liquid-glass inline-flex items-center gap-2 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/85 transition-colors hover:border-[#e03e3e]/60 hover:text-foreground"
+      >
+        <ArrowLeft className="size-3.5" />
+        <span>Back to Blog</span>
+      </Link>
+
+      <div className="liquid-glass rounded-md p-6 sm:p-8">
+        <header className="mb-8 border-b border-white/[0.1] pb-5">
+          <Suspense fallback={<p className="h-5" />}>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              {formatDate(post.metadata.publishedAt)}
+            </p>
+          </Suspense>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {post.metadata.title}
+          </h1>
+          {post.metadata.summary && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {post.metadata.summary}
+            </p>
+          )}
+        </header>
+
+        <article
+          className="prose max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-[#e03e3e] prose-img:rounded-sm prose-img:border prose-img:border-white/15 prose-pre:border prose-pre:border-white/10 prose-pre:bg-black/50"
+          dangerouslySetInnerHTML={{ __html: post.source }}
+        />
       </div>
-      <article
-        className="prose dark:prose-invert"
-        dangerouslySetInnerHTML={{ __html: post.source }}
-      ></article>
     </section>
   );
 }

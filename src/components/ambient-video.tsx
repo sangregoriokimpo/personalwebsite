@@ -1,0 +1,181 @@
+"use client";
+
+import { Pause, Play } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+
+interface AmbientVideoProps {
+  src: string;
+  poster?: string;
+}
+
+const COLS = 12;
+const ROWS = 8;
+const TOTAL_TILES = COLS * ROWS;
+
+export function AmbientVideo({ src, poster }: AmbientVideoProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+  const [showGrid, setShowGrid] = useState(true);
+  const [hasError, setHasError] = useState(false);
+
+  // Deterministic pseudo-random stagger so tiles disassemble cleanly without hydration mismatch
+  const tileDelays = useMemo(() => {
+    return Array.from({ length: TOTAL_TILES }, (_, i) => {
+      const col = i % COLS;
+      const row = Math.floor(i / COLS);
+      // Slight radial wave from center + deterministic scatter
+      const cx = (COLS - 1) / 2;
+      const cy = (ROWS - 1) / 2;
+      const dist = Math.hypot(col - cx, row - cy) / Math.hypot(cx, cy);
+      const hash = ((Math.sin(i * 12.9898 + 78.233) * 43758.5453) % 1 + 1) % 1;
+      return Math.round((dist * 0.42 + hash * 0.48) * 1000) / 1000;
+    });
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video && video.readyState >= 2) {
+      setIsReady(true);
+    }
+
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mediaQuery.matches) {
+      setIsPaused(true);
+      setIsReady(true);
+      setShowGrid(false);
+      video?.pause();
+    }
+
+    // Fallback so the grid always clears even on slow networks
+    const fallback = window.setTimeout(() => {
+      setIsReady(true);
+    }, 2500);
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setIsPaused(true);
+        setShowGrid(false);
+        video?.pause();
+      }
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => {
+      window.clearTimeout(fallback);
+      mediaQuery.removeEventListener("change", handleChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isReady) return;
+    const done = window.setTimeout(() => setShowGrid(false), 1400);
+    return () => window.clearTimeout(done);
+  }, [isReady]);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      video
+        .play()
+        .then(() => setIsPaused(false))
+        .catch(() => setIsPaused(true));
+    } else {
+      video.pause();
+      setIsPaused(true);
+    }
+  };
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-20 overflow-hidden bg-[#07080a]"
+      >
+        {!hasError && (
+          <video
+            ref={videoRef}
+            autoPlay={!isPaused}
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster={poster}
+            onLoadedData={() => setIsReady(true)}
+            onCanPlay={() => setIsReady(true)}
+            onError={() => {
+              setHasError(true);
+              setIsReady(true);
+            }}
+            className={`h-full w-full object-cover object-center transition-transform duration-[1400ms] [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+              isReady ? "scale-100" : "scale-[1.04]"
+            }`}
+          >
+            <source src={src} type="video/mp4" />
+          </video>
+        )}
+
+        {/* Square-tile assembly reveal overlay */}
+        {showGrid && (
+          <div
+            className="pointer-events-none absolute inset-0 grid"
+            style={{
+              gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`,
+              gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))`,
+            }}
+          >
+            {tileDelays.map((delay, idx) => (
+              <div
+                key={idx}
+                className="border border-white/[0.03] bg-[#07080a] will-change-transform"
+                style={{
+                  opacity: isReady ? 0 : 1,
+                  transform: isReady ? "scale(0.86)" : "scale(1)",
+                  transitionProperty: "opacity, transform",
+                  transitionDuration: "380ms",
+                  transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                  transitionDelay: isReady ? `${delay}s` : "0s",
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Quiet hairline loading bar (top edge) while buffering */}
+        {!hasError && (
+          <div
+            className={`fixed inset-x-0 top-0 z-50 h-[2px] overflow-hidden bg-white/[0.06] transition-opacity duration-400 ${
+              isReady ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            <div className="h-full w-1/3 animate-[videoLoadSweep_1.4s_ease-in-out_infinite] bg-[#e03e3e]" />
+          </div>
+        )}
+      </div>
+
+      {!hasError && (
+        <button
+          type="button"
+          onClick={togglePlayback}
+          aria-label={isPaused ? "Play background video" : "Pause background video"}
+          title={isPaused ? "Play background video" : "Pause background video"}
+          className="liquid-glass fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-sm px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/80 transition-colors hover:border-[#e03e3e]/60 hover:text-foreground sm:inline-flex"
+        >
+          {isPaused ? (
+            <>
+              <Play className="size-3" />
+              <span>Reel</span>
+            </>
+          ) : (
+            <>
+              <Pause className="size-3" />
+              <span>Reel</span>
+            </>
+          )}
+        </button>
+      )}
+    </>
+  );
+}

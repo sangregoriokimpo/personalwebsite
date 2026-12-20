@@ -1,46 +1,58 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { getBlogPosts } from "@/data/blog";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
   title: "Blog",
-  description: "My thoughts on software development, life, and more.",
+  description: "Notes on robotics, astronautics, simulation, and life.",
 };
 
 const BLUR_FADE_DELAY = 0.04;
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
+  const sortedPosts = [...posts].sort(
+    (a, b) =>
+      new Date(b.metadata.publishedAt).getTime() -
+      new Date(a.metadata.publishedAt).getTime()
+  );
 
   return (
-    <section>
+    <main className="mx-auto flex max-w-3xl flex-col space-y-6">
       <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="font-medium text-2xl mb-8 tracking-tighter">blog</h1>
+        <div className="liquid-glass rounded-md px-5 py-4">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Blog
+          </h1>
+        </div>
       </BlurFade>
-      {posts
-        .sort((a, b) => {
-          if (
-            new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
-          ) {
-            return -1;
-          }
-          return 1;
-        })
-        .map((post, id) => (
+
+      <div className="space-y-4">
+        {sortedPosts.map((post, id) => (
           <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
             <Link
-              className="flex flex-col space-y-1 mb-4"
               href={`/blog/${post.slug}`}
+              className="liquid-glass group flex items-start justify-between gap-4 rounded-md p-5 transition-colors hover:border-[#e03e3e]/60"
             >
-              <div className="w-full flex flex-col">
-                <p className="tracking-tight">{post.metadata.title}</p>
-                <p className="h-6 text-xs text-muted-foreground">
+              <div className="space-y-1.5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground tabular-nums">
                   {post.metadata.publishedAt}
                 </p>
+                <h2 className="text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-[#e03e3e]">
+                  {post.metadata.title}
+                </h2>
+                {post.metadata.summary && (
+                  <p className="text-sm text-muted-foreground">
+                    {post.metadata.summary}
+                  </p>
+                )}
               </div>
+              <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#e03e3e]" />
             </Link>
           </BlurFade>
         ))}
-    </section>
+      </div>
+    </main>
   );
 }

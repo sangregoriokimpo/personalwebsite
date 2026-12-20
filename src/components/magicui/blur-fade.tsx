@@ -32,8 +32,12 @@ const BlurFade = ({
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
   const isInView = !inView || inViewResult;
   const defaultVariants: Variants = {
-    hidden: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: -yOffset, opacity: 1, filter: `blur(0px)` },
+    hidden: { y: yOffset, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transitionEnd: { transform: "none" },
+    },
   };
   const combinedVariants = variant || defaultVariants;
   return (

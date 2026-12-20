@@ -1,226 +1,329 @@
-import { HackathonCard } from "@/components/hackathon-card";
+import { ExperienceShowcase } from "@/components/experience-showcase";
+import { GithubContributions } from "@/components/github-contributions";
 import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { TileReveal } from "@/components/tile-reveal";
+import { TopoCanvas } from "@/components/topo-canvas";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
-import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
 
+function SectionHeader({
+  title,
+  subtitle,
+}: {
+  title: string;
+  subtitle?: string;
+}) {
+  return (
+    <div className="mb-5 flex flex-col gap-1 border-b border-white/[0.16] pb-2.5 sm:flex-row sm:items-baseline sm:justify-between">
+      <h2 className="font-mono text-sm font-medium uppercase tracking-[0.16em] text-white sm:text-[15px]">
+        <span className="text-[#e03e3e]">[</span>
+        {title}
+        <span className="text-[#e03e3e]">]</span>
+      </h2>
+      {subtitle && (
+        <p className="max-w-md font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-400 sm:text-right">
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function Page() {
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10">
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                yOffset={8}
-                text={`hi, I'm ${DATA.name.split(" ")[0]}`}
-              />
-              <BlurFadeText
-                className="max-w-[600px] md:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
+    <main id="topo-anchor" className="flex flex-col space-y-20 sm:space-y-24">
+      {/* HERO */}
+      <section
+        id="hero"
+        className="flex min-h-[72vh] flex-col justify-center py-6 sm:py-10"
+      >
+        <BlurFade delay={BLUR_FADE_DELAY}>
+          <div className="liquid-glass relative flex flex-col gap-6 overflow-hidden rounded-[2px] p-6 sm:p-8">
+            {/* Dimmed monochrome Earth relief (ocean floor + continents) */}
+            <TopoCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-45" />
+            <div className="relative z-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+              <div className="space-y-4 md:col-span-7">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                  <span>[{DATA.location}]</span>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="relative w-fit">
+                    <span
+                      className="pointer-events-none absolute -left-3 -top-1 size-2.5 border-l-2 border-t-2 border-[#e03e3e]"
+                      aria-hidden="true"
+                    />
+                    <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
+                      {DATA.name}
+                    </h1>
+                  </div>
+                  <Link
+                    href={DATA.contact.social.GitHub.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-block font-mono text-sm text-muted-foreground transition-colors hover:text-[#e03e3e]"
+                  >
+                    @{DATA.contact.social.GitHub.url.split("/").pop()}
+                  </Link>
+                </div>
+
+                <p className="text-sm font-medium text-foreground/90 sm:text-[15px]">
+                  {DATA.description}
+                </p>
+
+                <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  {DATA.summary}
+                </p>
+              </div>
+
+              <div className="flex md:col-span-5 md:justify-end">
+                <div className="aspect-[4/3] w-full max-w-sm overflow-hidden rounded-[2px] shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={DATA.avatarUrl}
+                    alt={DATA.name}
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+              </div>
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
+
+            <div className="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.08] pt-5">
+              <a
+                href="#experience"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-white bg-white px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-black transition-colors hover:border-[#e03e3e] hover:bg-[#e03e3e] hover:text-white"
+              >
+                <span>View Experience</span>
+                <span aria-hidden="true">↵</span>
+              </a>
+
+              <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <Link
+                  href={DATA.contact.social.GitHub.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                >
+                  <span>GitHub</span>
+                  <span className="text-zinc-500" aria-hidden="true">↵</span>
+                </Link>
+                <Link
+                  href={DATA.contact.social.LinkedIn.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                >
+                  <span>LinkedIn</span>
+                  <span className="text-zinc-500" aria-hidden="true">↵</span>
+                </Link>
+                <Link
+                  href={DATA.contact.social.YouTube.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                >
+                  <span>YouTube</span>
+                  <span className="text-zinc-500" aria-hidden="true">↵</span>
+                </Link>
+                <Link
+                  href={DATA.contact.social.Discord.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                >
+                  <span>Discord</span>
+                  <span className="text-zinc-500" aria-hidden="true">↵</span>
+                </Link>
+                <Link
+                  href={DATA.contact.social.Email.url}
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                >
+                  <span>Email</span>
+                  <span className="text-zinc-500" aria-hidden="true">↵</span>
+                </Link>
+                <Link
+                  href={DATA.contact.social.Resume.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                >
+                  <span>Resume</span>
+                  <span className="text-zinc-500" aria-hidden="true">↵</span>
+                </Link>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-      <section id="about">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 className="text-xl font-bold">About</h2>
-        </BlurFade>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
-            {DATA.summary}
-          </Markdown>
+
+          <div className="mt-6">
+            <GithubContributions username="sangregoriokimpo" />
+          </div>
         </BlurFade>
       </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
-          </BlurFade>
+
+      {/* EXPERIENCE SHOWCASE WITH SLIDING GALLERIES */}
+      <section id="experience" className="scroll-mt-16">
+        <BlurFade delay={BLUR_FADE_DELAY * 2}>
+          <SectionHeader
+            title="Professional Experience"
+            subtitle="Slide through each role's gallery for hardware, simulation, and field-test visuals."
+          />
+        </BlurFade>
+
+        <div className="space-y-6">
           {DATA.work.map((work, id) => (
             <BlurFade
-              key={work.company}
-              delay={BLUR_FADE_DELAY * 6 + id * 0.05}
+              key={`${work.company}-${work.start}`}
+              delay={BLUR_FADE_DELAY * 3 + id * 0.04}
             >
-              <ResumeCard
-                key={work.company}
-                logoUrl={work.logoUrl}
-                altText={work.company}
-                title={work.company}
-                subtitle={work.title}
+              <ExperienceShowcase
+                index={id}
+                company={work.company}
+                title={work.title}
+                location={work.location}
+                period={`${work.start} — ${work.end ?? "Present"}`}
                 href={work.href}
+                logoUrl={work.logoUrl}
                 badges={work.badges}
-                period={`${work.start} - ${work.end ?? "Present"}`}
                 description={work.description}
+                gallery={work.gallery}
               />
             </BlurFade>
           ))}
         </div>
       </section>
 
-      <section id="extracurricular">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Relevant Experience</h2>
-          </BlurFade>
-          {DATA.extracurricular.map((extracurricular, id) => (
-            <BlurFade
-              key={extracurricular.company}
-              delay={BLUR_FADE_DELAY * 6 + id * 0.05}
-            >
-              <ResumeCard
-                key={extracurricular.company}
-                logoUrl={extracurricular.logoUrl}
-                altText={extracurricular.company}
-                title={extracurricular.company}
-                subtitle={extracurricular.title}
-                href={extracurricular.href}
-                badges={extracurricular.badges}
-                period={`${extracurricular.start} - ${extracurricular.end ?? "Present"}`}
-                description={extracurricular.description}
-              />
-            </BlurFade>
-          ))}
-        </div>
-      </section>
+      {/* LEADERSHIP & TEAMS */}
+      <section id="teams" className="scroll-mt-16">
+        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+          <SectionHeader title="Relevant Experience" />
+        </BlurFade>
 
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
-          </BlurFade>
-          {DATA.education.map((education, id) => (
+        <div className="space-y-4">
+          {DATA.extracurricular.map((item, id) => (
             <BlurFade
-              key={education.school}
-              delay={BLUR_FADE_DELAY * 8 + id * 0.05}
+              key={item.company}
+              delay={BLUR_FADE_DELAY * 5 + id * 0.04}
             >
-              <ResumeCard
-                key={education.school}
-                href={education.href}
-                logoUrl={education.logoUrl}
-                altText={education.school}
-                title={education.school}
-                subtitle={education.degree}
-                period={`${education.start} - ${education.end}`}
-              />
-            </BlurFade>
-          ))}
-        </div>
-      </section>
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
-          </BlurFade>
-          <div className="flex flex-wrap gap-1">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <Badge key={skill}>{skill}</Badge>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="projects">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  My Projects
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  check out my latest work
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects. Here are a few of
-                  my favorites.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
-            {DATA.projects.map((project, id) => (
-              <BlurFade
-                key={project.title}
-                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-              >
-                <ProjectCard
-                  href={project.href}
-                  key={project.title}
-                  title={project.title}
-                  description={project.description}
-                  dates={project.dates}
-                  tags={project.technologies}
-                  image={project.image}
-                  video={project.video}
-                  links={project.links}
+              {"gallery" in item && item.gallery && item.gallery.length > 0 ? (
+                <ExperienceShowcase
+                  index={id}
+                  company={item.company}
+                  title={item.title}
+                  location={item.location}
+                  period={`${item.start} — ${item.end ?? "Present"}`}
+                  href={item.href}
+                  logoUrl={item.logoUrl}
+                  badges={item.badges}
+                  description={item.description}
+                  gallery={item.gallery}
                 />
-              </BlurFade>
-            ))}
-          </div>
+              ) : (
+                <div className="liquid-glass relative overflow-hidden rounded-[2px] p-4 sm:p-5">
+                  <TopoCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-35" />
+                  <div className="relative z-10">
+                    <ResumeCard
+                      logoUrl={item.logoUrl}
+                      altText={item.company}
+                      title={item.company}
+                      subtitle={item.title}
+                      href={item.href}
+                      badges={item.badges}
+                      period={`${item.start} - ${item.end ?? "Present"}`}
+                      description={item.description}
+                    />
+                  </div>
+                </div>
+              )}
+            </BlurFade>
+          ))}
         </div>
       </section>
-      {/* <section id="hackathons">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  Hackathons
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  I like building things
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  During my time in university, I attended{" "}
-                  {DATA.hackathons.length}+ hackathons. People from around the
-                  country would come together and build incredible things in 2-3
-                  days. It was eye-opening to see the endless possibilities
-                  brought to life by a group of motivated and passionate
-                  individuals.
-                </p>
+
+      {/* PROJECTS */}
+      <section id="projects" className="scroll-mt-16">
+        <BlurFade delay={BLUR_FADE_DELAY * 5}>
+          <SectionHeader
+            title="Projects"
+            subtitle="Autonomous vehicles, simulation engines, embedded systems, and tooling."
+          />
+        </BlurFade>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {DATA.projects.map((project, id) => (
+            <BlurFade
+              key={project.title}
+              delay={BLUR_FADE_DELAY * 6 + id * 0.04}
+            >
+              <ProjectCard
+                href={project.href}
+                title={project.title}
+                description={project.description}
+                dates={project.dates}
+                tags={project.technologies}
+                image={project.image}
+                video={project.video}
+                slides={"slides" in project ? project.slides : undefined}
+                transparentImage={
+                  "transparentImage" in project
+                    ? project.transparentImage
+                    : false
+                }
+                links={project.links}
+              />
+            </BlurFade>
+          ))}
+        </div>
+      </section>
+
+      {/* EDUCATION & TECHNICAL STACK */}
+      <section
+        id="education"
+        className="scroll-mt-16 grid grid-cols-1 items-stretch gap-6 md:grid-cols-12"
+      >
+        <BlurFade delay={BLUR_FADE_DELAY * 7} className="flex flex-col md:col-span-6">
+          <SectionHeader title="Academic" />
+          <TileReveal cols={5} rows={3} className="flex-1 rounded-[2px]">
+            <div className="liquid-glass relative flex h-full items-center overflow-hidden rounded-[2px] p-5">
+              <TopoCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-35" />
+              <div className="relative z-10 w-full">
+                {DATA.education.map((education) => (
+                  <div key={education.school} className="w-full">
+                    <ResumeCard
+                      href={education.href}
+                      logoUrl={education.logoUrl}
+                      altText={education.school}
+                      title={education.school}
+                      subtitle={education.degree}
+                      period={`${education.start} - ${education.end}`}
+                    />
+                  </div>
+                ))}
               </div>
             </div>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 14}>
-            <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
-              {DATA.hackathons.map((project, id) => (
-                <BlurFade
-                  key={project.title + project.dates}
-                  delay={BLUR_FADE_DELAY * 15 + id * 0.05}
+          </TileReveal>
+        </BlurFade>
+
+        <BlurFade delay={BLUR_FADE_DELAY * 8} className="flex flex-col md:col-span-6">
+          <SectionHeader title="Tools & Languages" />
+          <TileReveal cols={5} rows={3} className="flex-1 rounded-[2px]">
+            <div className="liquid-glass relative flex h-full flex-wrap content-center gap-1.5 overflow-hidden rounded-[2px] p-5">
+              <TopoCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-35" />
+              {DATA.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="relative z-10 rounded-sm border border-border/75 bg-secondary/45 px-2 py-0.5 font-mono text-[11px] tracking-[0.03em] text-foreground/85 dark:border-white/[0.09] dark:bg-white/[0.03] dark:text-zinc-300"
                 >
-                  <HackathonCard
-                    title={project.title}
-                    description={project.description}
-                    location={project.location}
-                    dates={project.dates}
-                    image={project.image}
-                    links={project.links}
-                  />
-                </BlurFade>
+                  {skill}
+                </span>
               ))}
-            </ul>
-          </BlurFade>
-        </div>
-      </section> */}
+            </div>
+          </TileReveal>
+        </BlurFade>
+      </section>
     </main>
   );
 }
