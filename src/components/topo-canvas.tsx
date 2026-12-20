@@ -5,6 +5,10 @@ import React, { useEffect, useRef } from "react";
 const TEX_W = 1868;
 const TEX_H = 1328;
 const TOPO_SRC = "/yosemite-topo.webp";
+const LAT_MIN = 37.7;
+const LAT_MAX = 37.79;
+const LON_MIN = -119.66;
+const LON_MAX = -119.5;
 
 let sharedImg: HTMLImageElement | null = null;
 let sharedLoaded = false;
@@ -37,6 +41,7 @@ export function TopoCanvas({ className, showCompass = false }: TopoCanvasProps) 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const needleRef = useRef<SVGGElement | null>(null);
   const hdgRef = useRef<HTMLSpanElement | null>(null);
+  const coordRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -108,6 +113,19 @@ export function TopoCanvas({ className, showCompass = false }: TopoCanvasProps) 
             "0"
           )}°`;
         }
+        if (coordRef.current) {
+          const u = Math.max(0, Math.min(1, (relX - mapX + w * 0.5) / drawW));
+          const rawTileY = (relY - driftY + h * 0.5) / drawH;
+          const tileIdx = Math.floor(rawTileY);
+          let v = rawTileY - tileIdx;
+          if (Math.abs(tileIdx) % 2 === 1) v = 1 - v;
+          v = Math.max(0, Math.min(1, v));
+          const lat = LAT_MAX - v * (LAT_MAX - LAT_MIN);
+          const lon = LON_MIN + u * (LON_MAX - LON_MIN);
+          coordRef.current.textContent = `${lat.toFixed(4)}°N ${Math.abs(
+            lon
+          ).toFixed(4)}°W`;
+        }
       }
 
       const startTile = Math.floor((relY - driftY) / drawH);
@@ -171,14 +189,22 @@ export function TopoCanvas({ className, showCompass = false }: TopoCanvasProps) 
       {showCompass && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-5 top-5 z-20 flex items-center gap-2 font-mono text-[10px] tracking-[0.12em]"
+          className="pointer-events-none absolute right-5 top-4 z-20 flex items-center gap-2.5 font-mono text-[10px] tracking-[0.12em]"
         >
-          <span className="text-zinc-400">
-            HDG{" "}
-            <span ref={hdgRef} className="ra-gradient-text tabular-nums">
-              090°
+          <div className="flex flex-col items-end leading-tight">
+            <span className="text-zinc-400">
+              HDG{" "}
+              <span ref={hdgRef} className="ra-gradient-text tabular-nums">
+                090°
+              </span>
             </span>
-          </span>
+            <span
+              ref={coordRef}
+              className="ra-gradient-text text-[9.5px] tabular-nums tracking-[0.06em]"
+            >
+              37.7450°N 119.5800°W
+            </span>
+          </div>
           <svg
             viewBox="0 0 36 36"
             className="size-8 shrink-0"

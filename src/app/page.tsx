@@ -74,7 +74,7 @@ export default function Page() {
 
               <blockquote className="max-w-2xl font-mono text-[10px] italic leading-snug text-zinc-400 sm:text-[10.5px]">
                 &ldquo;The heavens beyond us are enormous beyond comprehension, and the further we penetrate them, the greater will be our human understanding of the great universal purpose, the Divine Will itself.&rdquo;
-                <span className="ml-1.5 not-italic text-zinc-500">- Wernher von Braun</span>
+                <span className="mt-0.5 block not-italic text-zinc-500">- Wernher von Braun</span>
               </blockquote>
             </div>
 
