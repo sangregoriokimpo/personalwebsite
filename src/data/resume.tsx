@@ -11,7 +11,7 @@ export const DATA = {
   description:
     "MechE & EECS @ WSU · Robotics, Astronautics, GN&C & Simulation",
   summary:
-    "My fondest and earliest memories of engineering were during my childhood: I built toys, models, and HALO cosplay that I often couldn't afford as an 8 year old. This fondness extended to my high school years, in which I participated in FRC robotics for my HS team (FRC 4512, \"Otter Chaos\"). This experience led me to study Mechanical Engineering with a minor in EECS in university, and pursue a career in Robotics & Astronautics.\n\nMy personal modus operandi is \"RA CAELUM\", which means Robotics Astronautics (RA), and heaven in Latin (CAELUM). RA can also be interpreted in its Egyptian meaning, the sun god, creating the phrase \"Sun Heaven\". It is also the name of my favorite Gundam battleship, Ra Cailum.",
+    "My fondest and earliest memories of engineering were during my childhood: I built toys, models, and HALO cosplay that I often couldn't afford as an 8 year old. This fondness extended to my high school years, in which I participated in FRC robotics for my HS team (FRC 4512, \"Otter Chaos\"). This experience led me to study Mechanical Engineering with a minor in EECS in university, and pursue a career in Robotics & Astronautics.\n\nMy personal modus operandi is \"RA CAELUM\", which means Robotics Astronautics (RA), and heaven in Latin (CAELUM). RA can also be interpreted in its Egyptian meaning, the sun god, creating the phrase \"Sun Heaven\". It is also the name of my favorite Gundam battleship, Ra Cailum.\n\nI believe that through Robotics & Astronautics, we can explore the heavens.",
   avatarUrl: "/JPL/IMG_6116.jpg",
 
   skills: [
