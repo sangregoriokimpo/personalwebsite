@@ -1,5 +1,6 @@
 "use client";
 
+import { CornerMarks } from "@/components/corner-marks";
 import { TopoCanvas } from "@/components/topo-canvas";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -18,10 +19,10 @@ interface ContributionResponse {
 
 const LEVEL_COLORS: Record<number, string> = {
   0: "rgba(255, 255, 255, 0.055)",
-  1: "rgba(224, 62, 62, 0.24)",
-  2: "rgba(224, 62, 62, 0.48)",
-  3: "rgba(224, 62, 62, 0.74)",
-  4: "rgba(224, 62, 62, 1)",
+  1: "rgba(61, 184, 245, 0.65)",
+  2: "rgba(139, 156, 248, 0.8)",
+  3: "rgba(176, 133, 240, 0.9)",
+  4: "rgba(242, 108, 180, 1)",
 };
 
 export function GithubContributions({ username }: { username: string }) {
@@ -98,31 +99,32 @@ export function GithubContributions({ username }: { username: string }) {
   }, [data]);
 
   return (
-    <div className="liquid-glass relative overflow-hidden rounded-[2px] p-5 sm:p-6">
+    <div className="liquid-glass relative overflow-hidden rounded-[2px] p-4 sm:p-5">
+      <CornerMarks />
       <TopoCanvas
         className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
       />
       <div className="relative z-10">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="font-mono text-xs text-muted-foreground">
+      <div className="mb-2.5 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+        <div className="font-mono text-[11px] sm:text-xs">
           <Link
             href={`https://github.com/${username}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-[#e03e3e]"
+            className="inline-flex items-center gap-1 transition-opacity hover:opacity-80"
           >
-            <span>github.com/{username}</span>
-            <ArrowUpRight className="size-3" />
+            <span className="ra-gradient-text">github.com/{username}</span>
+            <ArrowUpRight className="size-3 text-[#c084fc]" />
           </Link>
           {data && (
-            <span className="ml-3 text-muted-foreground">
+            <span className="ra-gradient-text ml-2 sm:ml-3">
               · {totalCount.toLocaleString()} contributions in the last year
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
-          <span>Less</span>
+        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em]">
+          <span className="ra-gradient-text">Less</span>
           {[0, 1, 2, 3, 4].map((lvl) => (
             <span
               key={lvl}
@@ -130,13 +132,13 @@ export function GithubContributions({ username }: { username: string }) {
               style={{ backgroundColor: LEVEL_COLORS[lvl] }}
             />
           ))}
-          <span>More</span>
+          <span className="ra-gradient-text">More</span>
         </div>
       </div>
 
       {error ? (
-        <div className="flex h-28 items-center justify-center rounded-sm border border-dashed border-white/15 font-mono text-xs text-muted-foreground">
-          Could not load live contribution chart —{" "}
+        <div className="flex h-24 items-center justify-center rounded-sm border border-dashed border-white/15 font-mono text-xs text-muted-foreground">
+          Could not load live contribution chart -{" "}
           <Link
             href={`https://github.com/${username}`}
             target="_blank"
@@ -147,7 +149,7 @@ export function GithubContributions({ username }: { username: string }) {
           </Link>
         </div>
       ) : !data ? (
-        <div className="grid h-28 animate-pulse grid-flow-col gap-[3px] overflow-hidden opacity-50">
+        <div className="grid h-24 animate-pulse grid-flow-col gap-[3px] overflow-hidden opacity-50">
           {Array.from({ length: 53 }).map((_, c) => (
             <div key={c} className="grid grid-rows-7 gap-[3px]">
               {Array.from({ length: 7 }).map((__, r) => (
@@ -158,14 +160,14 @@ export function GithubContributions({ username }: { username: string }) {
         </div>
       ) : (
         <div className="overflow-x-auto pb-1">
-          <div className="inline-flex flex-col gap-1.5">
+          <div className="inline-flex min-w-full flex-col gap-1">
             {/* Month labels */}
-            <div className="relative h-3.5 text-[10px] text-muted-foreground">
+            <div className="relative h-3.5 text-[10px]">
               {monthLabels.map((m, i) => (
                 <span
                   key={`${m.label}-${i}`}
-                  className="absolute top-0 font-mono"
-                  style={{ left: `${m.col * 15}px` }}
+                  className="ra-gradient-text absolute top-0 font-mono"
+                  style={{ left: `${m.col * 14}px` }}
                 >
                   {m.label}
                 </span>
@@ -183,14 +185,17 @@ export function GithubContributions({ username }: { username: string }) {
                         title={`${day.count} contribution${
                           day.count === 1 ? "" : "s"
                         } on ${day.date}`}
-                        className="size-3 rounded-[2px] transition-transform hover:scale-125"
+                        className="size-[11px] rounded-[2px] transition-transform hover:scale-125"
                         style={{
                           backgroundColor:
                             LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0],
                         }}
                       />
                     ) : (
-                      <div key={`blank-${colIdx}-${rowIdx}`} className="size-3" />
+                      <div
+                        key={`blank-${colIdx}-${rowIdx}`}
+                        className="size-[11px]"
+                      />
                     )
                   )}
                 </div>

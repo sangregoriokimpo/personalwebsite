@@ -22,15 +22,15 @@
     --muted: 220 10% 90%;
     --muted-foreground: 220 9% 40%;
 
-    --accent: 0 72% 56%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 239 84% 74%;
+    --accent-foreground: 220 16% 6%;
 
     --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 220 12% 84%;
     --input: 220 12% 84%;
-    --ring: 0 72% 56%;
+    --ring: 239 84% 74%;
 
     --radius: 0.125rem;
   }
@@ -54,15 +54,15 @@
     --muted: 220 12% 12%;
     --muted-foreground: 218 10% 62%;
 
-    --accent: 0 72% 56%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 239 84% 74%;
+    --accent-foreground: 220 16% 6%;
 
     --destructive: 0 62.8% 35%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 220 10% 18%;
     --input: 220 10% 18%;
-    --ring: 0 72% 56%;
+    --ring: 239 84% 74%;
   }
 }
 
@@ -82,22 +82,56 @@
   }
 }
 
-/* Liquid-glass card surface over the ambient video */
-.liquid-glass {
+/* Exact RA-CAELUM gradient rule matching the custom SVGs */
+.ra-gradient-line {
+  height: 1px;
   background: linear-gradient(
-    135deg,
-    rgba(252, 251, 248, 0.8) 0%,
-    rgba(244, 242, 238, 0.68) 100%
+    90deg,
+    rgba(61, 184, 245, 0.85) 0%,
+    rgba(139, 156, 248, 0.72) 45%,
+    rgba(176, 133, 240, 0.55) 70%,
+    rgba(242, 108, 180, 0.35) 90%,
+    transparent 100%
   );
-  backdrop-filter: blur(28px) saturate(180%) brightness(1.03);
-  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.03);
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.05),
-    0 12px 32px rgba(0, 0, 0, 0.12);
 }
 
+/* Exact RA-CAELUM SVG gradient text */
+.ra-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #3db8f5 0%,
+    #8b9cf8 45%,
+    #b085f0 70%,
+    #f26cb4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Exact RA-CAELUM SVG gradient button surface */
+.ra-gradient-btn {
+  background: linear-gradient(
+    90deg,
+    #3db8f5 0%,
+    #8b9cf8 45%,
+    #b085f0 70%,
+    #f26cb4 100%
+  );
+  color: #06080d;
+  border: none;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.ra-gradient-btn:hover {
+  filter: brightness(1.08);
+}
+
+.ra-gradient-btn:active {
+  transform: translateY(1px);
+}
+
+/* Dark smoked liquid-glass card surface over the ambient video */
 .dark .liquid-glass {
   background: rgba(8, 10, 14, 0.18);
   backdrop-filter: blur(28px) saturate(160%);
@@ -107,53 +141,6 @@
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
 }
 
-/* Subtle aerospace coordinate grid & fiducial corner brackets */
-.aero-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-:root:not(.dark) .aero-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-}
-
-.fiducial {
-  position: relative;
-}
-
-.fiducial::before,
-.fiducial::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-  border-color: rgba(255, 255, 255, 0.42);
-  border-style: solid;
-  z-index: 2;
-}
-
-.fiducial::before {
-  top: -1px;
-  left: -1px;
-  border-width: 1px 0 0 1px;
-}
-
-.fiducial::after {
-  bottom: -1px;
-  right: -1px;
-  border-width: 0 1px 1px 0;
-}
-
-:root:not(.dark) .fiducial::before,
-:root:not(.dark) .fiducial::after {
-  border-color: rgba(15, 23, 42, 0.35);
-}
-
 @keyframes videoLoadSweep {
   0% {
     transform: translateX(-100%);
@@ -161,35 +148,6 @@
   100% {
     transform: translateX(400%);
   }
-}
-
-@keyframes topoPan {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-/* Subtle engineering grid for placeholder media frames */
-.blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-:root:not(.dark) .blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-}
-
-/* Subtle film grain overlay for ambient video */
-.video-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
 }
 
 /* Thin, quiet scrollbars */

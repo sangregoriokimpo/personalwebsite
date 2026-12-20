@@ -104,7 +104,7 @@ export default async function Blog({
               {formatDate(post.metadata.publishedAt)}
             </p>
           </Suspense>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="ra-gradient-text mt-2 w-fit text-2xl font-semibold tracking-tight sm:text-3xl">
             {post.metadata.title}
           </h1>
           {post.metadata.summary && (
@@ -115,7 +115,7 @@ export default async function Blog({
         </header>
 
         <article
-          className="prose max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-[#e03e3e] prose-img:rounded-sm prose-img:border prose-img:border-white/15 prose-pre:border prose-pre:border-white/10 prose-pre:bg-black/50"
+          className="prose max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-[#818cf8] prose-img:rounded-sm prose-img:border prose-img:border-white/15 prose-pre:border prose-pre:border-white/10 prose-pre:bg-black/50"
           dangerouslySetInnerHTML={{ __html: post.source }}
         />
       </div>

@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, ImagePlus, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -126,7 +126,7 @@ export function InternshipGallery({
       >
         {/* Main viewport */}
         <div
-          className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-sm border border-border/80 bg-background/60 dark:border-white/[0.1] dark:bg-[#090b0f]/90"
+          className="relative aspect-[16/9] w-full select-none overflow-hidden rounded-[2px] bg-black/40"
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
         >
@@ -180,22 +180,17 @@ export function InternshipGallery({
                 />
               )}
 
-              {activeType === "placeholder" && (
-                <PlaceholderFrame
-                  slide={activeSlide}
-                  index={index}
-                  total={count}
-                  orgLabel={orgLabel}
-                />
-              )}
+              {activeType === "placeholder" && null}
             </motion.div>
           </AnimatePresence>
 
           {/* Top bar: subtle frame telemetry */}
           {activeType !== "youtube" && (
             <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-3 py-2.5">
-              <span className="rounded-sm bg-black/55 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-200 backdrop-blur-sm">
-                {activeSlide.label ?? `FIG ${paddedIndex}`}
+              <span className="rounded-sm bg-black/55 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm">
+                <span className="ra-gradient-text">
+                  {activeSlide.label ?? `FIG ${paddedIndex}`}
+                </span>
               </span>
               {activeType === "image" && activeSlide.src && (
                 <button
@@ -241,7 +236,7 @@ export function InternshipGallery({
 
         {/* Footer metadata + hairline segment indicator */}
         <div className="mt-2.5 flex items-center justify-between gap-4">
-          <p className="min-w-0 truncate text-xs text-muted-foreground">
+          <p className="min-w-0 truncate text-xs text-zinc-400">
             {activeSlide.caption ?? activeSlide.alt}
           </p>
 
@@ -259,14 +254,14 @@ export function InternshipGallery({
                     className={cn(
                       "h-[2px] transition-all duration-300",
                       i === index
-                        ? "w-6 bg-foreground dark:bg-[#e03e3e]"
-                        : "w-3 bg-foreground/20 hover:bg-foreground/45 dark:bg-white/20 dark:hover:bg-white/45"
+                        ? "w-6 bg-[#818cf8]"
+                        : "w-3 bg-white/20 hover:bg-white/45"
                     )}
                   />
                 ))}
               </div>
             )}
-            <span className="font-mono text-[11px] tabular-nums tracking-[0.08em] text-muted-foreground">
+            <span className="font-mono text-[11px] tabular-nums tracking-[0.08em] text-zinc-400">
               {paddedIndex}/{paddedCount}
             </span>
           </div>
@@ -346,46 +341,5 @@ export function InternshipGallery({
           document.body
         )}
     </>
-  );
-}
-
-function PlaceholderFrame({
-  slide,
-  index,
-  total,
-  orgLabel,
-}: {
-  slide: GallerySlide;
-  index: number;
-  total: number;
-  orgLabel: string;
-}) {
-  const num = String(index + 1).padStart(2, "0");
-  const tot = String(total).padStart(2, "0");
-
-  return (
-    <div className="blueprint-grid relative flex h-full w-full flex-col items-center justify-center bg-muted/40 p-6 text-center dark:bg-[#0b0d12]">
-      <span className="absolute left-3 top-3 h-2.5 w-2.5 border-l border-t border-foreground/20 dark:border-white/25" />
-      <span className="absolute right-3 top-3 h-2.5 w-2.5 border-r border-t border-foreground/20 dark:border-white/25" />
-      <span className="absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-foreground/20 dark:border-white/25" />
-      <span className="absolute bottom-3 right-3 h-2.5 w-2.5 border-b border-r border-foreground/20 dark:border-white/25" />
-
-      <div className="flex max-w-xs flex-col items-center gap-2.5">
-        <div className="flex size-9 items-center justify-center rounded-sm border border-dashed border-foreground/20 text-muted-foreground dark:border-white/20">
-          <ImagePlus className="size-4" />
-        </div>
-        <div className="space-y-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-            {orgLabel} · Frame {num}/{tot}
-          </p>
-          <p className="text-sm font-medium text-foreground/90">{slide.alt}</p>
-        </div>
-        {slide.placeholderPath && (
-          <code className="rounded-sm border border-border/70 bg-background/60 px-2 py-0.5 font-mono text-[10px] text-muted-foreground dark:border-white/10 dark:bg-black/40">
-            {slide.placeholderPath}
-          </code>
-        )}
-      </div>
-    </div>
   );
 }

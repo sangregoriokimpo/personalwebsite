@@ -65,6 +65,27 @@ function sampleDem(u: number, v: number): number {
   return (top + (bottom - top) * fy - DEM_MIN) / DEM_RANGE;
 }
 
+const RA_STOPS: [number, number, number][] = [
+  [0x3d, 0xb8, 0xf5], // #3db8f5
+  [0x8b, 0x9c, 0xf8], // #8b9cf8
+  [0xb0, 0x85, 0xf0], // #b085f0
+  [0xf2, 0x6c, 0xb4], // #f26cb4
+];
+
+function samplePalette(t: number): [number, number, number] {
+  const clamped = Math.max(0, Math.min(1, t));
+  const scaled = clamped * (RA_STOPS.length - 1);
+  const i = Math.min(RA_STOPS.length - 2, Math.floor(scaled));
+  const f = scaled - i;
+  const a = RA_STOPS[i];
+  const b = RA_STOPS[i + 1];
+  return [
+    a[0] + (b[0] - a[0]) * f,
+    a[1] + (b[1] - a[1]) * f,
+    a[2] + (b[2] - a[2]) * f,
+  ];
+}
+
 function getBakedTexture(): HTMLCanvasElement | null {
   if (typeof document === "undefined") return null;
   if (cachedTex) return cachedTex;
@@ -99,9 +120,11 @@ function getBakedTexture(): HTMLCanvasElement | null {
         Math.min(1.28, (-hx * lx + hy * ly + lz) / len + 0.48)
       );
 
-      const baseR = 14 + h * 110;
-      const baseG = 18 + h * 114;
-      const baseB = 24 + h * 122;
+      const [pr, pg, pb] = samplePalette(u * 0.65 + h * 0.35);
+      const elev = 12 + h * 92;
+      const baseR = elev * 0.68 + pr * (0.12 + h * 0.2);
+      const baseG = elev * 0.7 + pg * (0.12 + h * 0.2);
+      const baseB = elev * 0.78 + pb * (0.12 + h * 0.2);
 
       const idx = (py * TEX_W + px) * 4;
       data[idx] = Math.min(255, Math.round(baseR * shade));
@@ -137,10 +160,10 @@ function getBakedTexture(): HTMLCanvasElement | null {
   tctx.setLineDash([]);
 
   // Major solid grid lines + degree labels
-  tctx.strokeStyle = "rgba(255, 255, 255, 0.19)";
+  tctx.strokeStyle = "rgba(139, 156, 248, 0.2)";
   tctx.lineWidth = 0.75;
   tctx.font = "500 9.5px Consolas, monospace";
-  tctx.fillStyle = "rgba(225, 232, 242, 0.72)";
+  tctx.fillStyle = "rgba(210, 220, 248, 0.72)";
 
   for (const lon of lonMajor) {
     const gx = ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * TEX_W;
@@ -163,7 +186,7 @@ function getBakedTexture(): HTMLCanvasElement | null {
   }
 
   // Tiny intersection crosshair ticks
-  tctx.strokeStyle = "rgba(255, 255, 255, 0.32)";
+  tctx.strokeStyle = "rgba(176, 133, 240, 0.38)";
   tctx.lineWidth = 0.9;
   for (const lon of lonMajor) {
     const gx = ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * TEX_W;
@@ -189,6 +212,18 @@ function getBakedTexture(): HTMLCanvasElement | null {
   const cellW = TEX_W / cols;
   const cellH = TEX_H / rows;
   const numLevels = 28;
+
+  const majorContourGrad = tctx.createLinearGradient(0, 0, TEX_W, 0);
+  majorContourGrad.addColorStop(0, "rgba(61, 184, 245, 0.56)");
+  majorContourGrad.addColorStop(0.35, "rgba(139, 156, 248, 0.54)");
+  majorContourGrad.addColorStop(0.68, "rgba(176, 133, 240, 0.54)");
+  majorContourGrad.addColorStop(1, "rgba(242, 108, 180, 0.56)");
+
+  const minorContourGrad = tctx.createLinearGradient(0, 0, TEX_W, 0);
+  minorContourGrad.addColorStop(0, "rgba(61, 184, 245, 0.22)");
+  minorContourGrad.addColorStop(0.35, "rgba(139, 156, 248, 0.2)");
+  minorContourGrad.addColorStop(0.68, "rgba(176, 133, 240, 0.2)");
+  minorContourGrad.addColorStop(1, "rgba(242, 108, 180, 0.22)");
 
   for (let li = 1; li < numLevels; li++) {
     const lv = li / numLevels;
@@ -230,9 +265,7 @@ function getBakedTexture(): HTMLCanvasElement | null {
         }
       }
     }
-    tctx.strokeStyle = major
-      ? "rgba(235, 240, 248, 0.52)"
-      : "rgba(190, 202, 218, 0.22)";
+    tctx.strokeStyle = major ? majorContourGrad : minorContourGrad;
     tctx.lineWidth = major ? 1.1 : 0.55;
     tctx.stroke();
   }
@@ -245,7 +278,8 @@ function getBakedTexture(): HTMLCanvasElement | null {
     const lxPx = u * TEX_W;
     const lyPx = v * TEX_H;
 
-    tctx.fillStyle = "rgba(224, 62, 62, 0.95)";
+    const [mr, mg, mb] = samplePalette(u);
+    tctx.fillStyle = `rgba(${Math.round(mr)}, ${Math.round(mg)}, ${Math.round(mb)}, 0.95)`;
     tctx.beginPath();
     tctx.moveTo(lxPx, lyPx - 5);
     tctx.lineTo(lxPx - 4, lyPx + 3);
@@ -258,7 +292,7 @@ function getBakedTexture(): HTMLCanvasElement | null {
     tctx.fillText(`${lm.name}  ${lm.elev}M`, lxPx + 8, lyPx - 4);
 
     tctx.font = "400 9.5px Consolas, monospace";
-    tctx.fillStyle = "rgba(200, 210, 224, 0.68)";
+    tctx.fillStyle = `rgba(${Math.round(mr)}, ${Math.round(mg)}, ${Math.round(mb)}, 0.78)`;
     tctx.fillText(lm.coords, lxPx + 8, lyPx + 8);
   }
 

@@ -59,17 +59,11 @@ export const ResumeCard = ({
         <CardHeader>
           <div className="flex items-start justify-between gap-x-3 text-base">
             <h3 className="inline-flex flex-wrap gap-x-1 items-center font-semibold leading-snug text-xs sm:text-sm">
-              {title}
+              <span className="ra-gradient-text">{title}</span>
               {badges && (
-                <span className="inline-flex gap-x-1">
+                <span className="ra-gradient-text inline-flex flex-wrap gap-x-2 font-mono text-[10px] font-normal uppercase tracking-[0.06em]">
                   {badges.map((badge, index) => (
-                    <Badge
-                      variant="secondary"
-                      className="align-middle text-xs"
-                      key={index}
-                    >
-                      {badge}
-                    </Badge>
+                    <span key={index}>[{badge}]</span>
                   ))}
                 </span>
               )}
@@ -80,12 +74,12 @@ export const ResumeCard = ({
                 )}
               />
             </h3>
-            <div className="shrink-0 whitespace-nowrap text-xs tabular-nums text-muted-foreground text-right">
+            <div className="shrink-0 whitespace-nowrap text-right text-xs tabular-nums text-zinc-400">
               {period}
             </div>
           </div>
           {subtitle && (
-            <div className="mt-1 whitespace-pre-line font-sans text-xs leading-relaxed text-muted-foreground">
+            <div className="mt-1 whitespace-pre-line font-sans text-xs leading-relaxed text-zinc-300">
               {subtitle}
             </div>
           )}
@@ -101,7 +95,7 @@ export const ResumeCard = ({
               duration: 0.7,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="mt-1 text-xs sm:text-sm prose dark:prose-invert cursor-default"
+            className="mt-1 cursor-default text-xs leading-relaxed text-zinc-300 sm:text-sm"
             onClick={(e) => e.stopPropagation()}
           >
             <Markdown

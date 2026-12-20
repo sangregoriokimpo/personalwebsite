@@ -11,7 +11,7 @@ export const DATA = {
   description:
     "MechE & EECS @ WSU · Robotics, Astronautics, GN&C & Simulation",
   summary:
-    "Robotics & Astronautics Engineer pursuing a B.S. in Mechanical Engineering with a minor in Electrical Engineering & Computer Science at Washington State University. Interdisciplinary engineer with experience in robotics & mechatronics, autonomous systems, and GN&C, across hardware, software and simulation.",
+    "My fondest and earliest memories of engineering were during my childhood: I built toys, models, and HALO cosplay that I often couldn't afford as an 8 year old. This fondness extended to my high school years, in which I participated in FRC robotics for my HS team (FRC 4512, \"Otter Chaos\"). This experience led me to study Mechanical Engineering with a minor in EECS in university, and pursue a career in Robotics & Astronautics.\n\nMy personal modus operandi is \"RA CAELUM\", which means Robotics Astronautics (RA), and heaven in Latin (CAELUM). RA can also be interpreted in its Egyptian meaning, the sun god, creating the phrase \"Sun Heaven\". It is also the name of my favorite Gundam battleship, Ra Cailum.",
   avatarUrl: "/JPL/IMG_6116.jpg",
 
   skills: [
@@ -69,8 +69,8 @@ export const DATA = {
         navbar: true,
       },
       Discord: {
-        name: "Discord",
-        url: "https://discord.com/users/YOUR_DISCORD_ID",
+        name: "Discord (xdddddddddddddddddddddddddddd)",
+        url: "https://discord.com/users/xdddddddddddddddddddddddddddd",
         icon: Icons.discord,
         navbar: true,
       },
@@ -82,7 +82,7 @@ export const DATA = {
       },
       Resume: {
         name: "Resume",
-        url: "https://drive.google.com/drive/folders/1B9w2koedMc9z3nYPHVZ84QuSqm2tkrBD",
+        url: "https://drive.google.com/file/d/1bL0aEBjHcVMM2pnjvVQwhGwbvdTl3Zk7/view?usp=sharing",
         icon: FileTextIcon,
         navbar: true,
       },
@@ -90,6 +90,19 @@ export const DATA = {
   },
 
   work: [
+    {
+      company: "Sierra Lobo, Inc.",
+      href: "https://sierralobo.com/",
+      badges: ["ISAM", "VLA/VLM", "CubeSats", "USSF/NASA"],
+      location: "Milan, OH",
+      title: "Robotics Engineering Intern (TDEC - R&D)",
+      logoUrl: "/sierralobo_nobg.png",
+      start: "08/2026",
+      end: "Present",
+      description:
+        "Supporting U.S. Space Force and NASA contract efforts applying Vision-Language-Action (VLA) and Vision-Language Models (VLM) to CubeSat autonomy for In-Space Servicing, Assembly, and Manufacturing (ISAM).",
+      gallery: [] satisfies GallerySlide[],
+    },
     {
       company: "NASA Jet Propulsion Laboratory, California Institute of Technology",
       href: "https://www.jpl.nasa.gov/",
@@ -100,27 +113,27 @@ export const DATA = {
       start: "08/2026",
       end: "12/2026",
       description:
-        "Contributed to lunar mobility, manipulation, and mobile-manipulator capabilities supporting NASA's Moon to Mars (M2M) objectives—including technologies slated to fly to the Moon aboard the PROMISE payload—working out of historic Building 82, the original prototyping room for JPL's Mars rovers.\n• Integrated GPS waypoint navigation using the ROS 2 Nav2 stack on a Clearpath Warthog UGV for the HI-RATE project.\n• Designed Mechanical Ground Support Equipment (MGSE) for a Mars Yard robotic demonstration.\n• Validated RKO-LIO and ground-truth odometry to support sim-to-real deployment and testing.\n• Developed bimanual UR10e arm and Robotiq 2F-85 gripper manipulation for autonomous coupler-connecting tasks across Robotics4Power (Arms) and Mars Challenge (Coupler), targeting integration with the HI-RATE UGV.\n• Built preliminary simulation infrastructure using MuJoCo, mjfit, MoveIt 2, and OMPL with gripper-mounted force sensing for force-controlled peg-in-hole latch coupling.",
+        "Contributed to lunar mobility, manipulation, and mobile-manipulator capabilities supporting NASA's Moon to Mars (M2M) objectives - including technologies slated to fly to the Moon aboard the PROMISE payload - working out of historic Building 82, the original prototyping room for JPL's Mars rovers.\n• Integrated GPS waypoint navigation using the ROS 2 Nav2 stack on a Clearpath Warthog UGV for the HI-RATE project.\n• Designed Mechanical Ground Support Equipment (MGSE) for a Mars Yard robotic demonstration.\n• Validated RKO-LIO and ground-truth odometry to support sim-to-real deployment and testing.\n• Developed bimanual UR10e arm and Robotiq 2F-85 gripper manipulation for autonomous coupler-connecting tasks across Robotics4Power (Arms) and Mars Challenge (Coupler), targeting integration with the HI-RATE UGV.\n• Built preliminary simulation infrastructure using MuJoCo, mjfit, MoveIt 2, and OMPL with gripper-mounted force sensing for force-controlled peg-in-hole latch coupling.",
       gallery: [
         {
           src: "/JPL/HI-RATE.webp",
           type: "image",
           alt: "HI-RATE at NASA JPL",
-          caption: "HI-RATE — NASA Jet Propulsion Laboratory",
+          caption: "HI-RATE - NASA Jet Propulsion Laboratory",
           label: "JPL · 01",
         },
         {
           src: "/JPL/IMG_5603.jpg",
           type: "image",
           alt: "NASA JPL Mars rover testbed (VSTB)",
-          caption: "NASA Jet Propulsion Laboratory — Group 358E",
+          caption: "NASA Jet Propulsion Laboratory - Group 358E",
           label: "JPL · 02",
         },
         {
           src: "/JPL/IMG_6671.jpg",
           type: "image",
           alt: "Rotorcraft tether test at JPL Mars Yard",
-          caption: "Testing at JPL Mars Yard — Pasadena, CA",
+          caption: "Testing at JPL Mars Yard - Pasadena, CA",
           label: "JPL · 03",
         },
       ] satisfies GallerySlide[],
@@ -141,7 +154,7 @@ export const DATA = {
           src: "/SIAS/wsusiaslab.png",
           type: "image",
           alt: "WSU SIAS Lab Unitree Go2 quadruped simulation",
-          caption: "Isaac Sim & HuNavSim — WSU SIAS Lab",
+          caption: "Isaac Sim & HuNavSim - WSU SIAS Lab",
           label: "SIAS · 01",
         },
         {
@@ -154,22 +167,22 @@ export const DATA = {
       ] satisfies GallerySlide[],
     },
     {
-      company: "Sierra Lobo",
+      company: "Sierra Lobo, Inc.",
       href: "https://sierralobo.com/",
       badges: ["Orbital Robotics", "ROS 2", "Isaac Sim"],
       location: "Milan, OH",
-      title: "Robotics Engineering Intern (TDEC – R&D)",
+      title: "Robotics Engineering Intern (TDEC - R&D)",
       logoUrl: "/sierralobo_nobg.png",
       start: "05/2026",
       end: "08/2026",
       description:
-        "Continuation of the SSTI orbital servicing program, advancing autonomy, GN&C, and hardware-in-the-loop workflows for satellite servicing and deployment.\n• Built autonomy and simulation workflows for orbital robotics and satellite servicing operations.\n• Programmed hardware-in-the-loop (HIL) control for a UFACTORY xArm7 and BioGripper.\n• Developed avionics and thrust-vector control (TVC) software for CubeSat attitude and propulsion testing.\n• Created a pick-and-place deployment simulation using odometry and point-cloud (PCL) perception to release CubeSats from a host satellite.\n• Tuned PID gains and EKF parameters in Python and MATLAB Control System Toolbox for CubeSat controls.\n• Contributed to a NASA TechLeap Robotically Manipulated Payload proposal—developing the technical concept, Isaac Sim environment, and Jetson Orin Nano / xArm7 & BioGripper HIL validation for autonomous CubeSat servicing.",
+        "Continuation of the SSTI orbital servicing program, advancing autonomy, GN&C, and hardware-in-the-loop workflows for satellite servicing and deployment.\n• Built autonomy and simulation workflows for orbital robotics and satellite servicing operations.\n• Programmed hardware-in-the-loop (HIL) control for a UFACTORY xArm7 and BioGripper.\n• Developed avionics and thrust-vector control (TVC) software for CubeSat attitude and propulsion testing.\n• Created a pick-and-place deployment simulation using odometry and point-cloud (PCL) perception to release CubeSats from a host satellite.\n• Tuned PID gains and EKF parameters in Python and MATLAB Control System Toolbox for CubeSat controls.\n• Contributed to a NASA TechLeap Robotically Manipulated Payload proposal - developing the technical concept, Isaac Sim environment, and Jetson Orin Nano / xArm7 & BioGripper HIL validation for autonomous CubeSat servicing.",
       gallery: [
         {
           src: "/SLI/sierra-lobo-demo.mp4",
           type: "video",
           alt: "Sierra Lobo TDEC robotics demo",
-          caption: "Sierra Lobo TDEC — orbital robotics demo",
+          caption: "Sierra Lobo TDEC - orbital robotics demo",
           label: "SLI · 01",
         },
         {
@@ -189,11 +202,11 @@ export const DATA = {
       ] satisfies GallerySlide[],
     },
     {
-      company: "Sierra Lobo",
+      company: "Sierra Lobo, Inc.",
       href: "https://sierralobo.com/",
       badges: ["Orbital Robotics", "ROS 2", "Isaac Sim"],
       location: "Milan, OH",
-      title: "Robotics Engineering Intern (TDEC – R&D)",
+      title: "Robotics Engineering Intern (TDEC - R&D)",
       logoUrl: "/sierralobo_nobg.png",
       start: "01/2026",
       end: "06/2026",
@@ -204,7 +217,7 @@ export const DATA = {
           src: "/SLI/2026-03-14-03_46_48.448318124.mp4",
           type: "video",
           alt: "SSTI orbital robotics simulation",
-          caption: "ROS 2 & Isaac Sim orbital robotics — March 2026",
+          caption: "ROS 2 & Isaac Sim orbital robotics - March 2026",
           label: "SSTI · 01",
         },
       ] satisfies GallerySlide[],
@@ -225,7 +238,7 @@ export const DATA = {
           src: "/UF/explorationplatform.jpg",
           type: "image",
           alt: "PiCar-X autonomous vehicle testbed",
-          caption: "ROS 2 / Gazebo AV testbed — UF RISING Lab",
+          caption: "ROS 2 / Gazebo AV testbed - UF RISING Lab",
           label: "UF · 01",
         },
         {
@@ -239,7 +252,7 @@ export const DATA = {
           src: "/UF/IMG_0718.jpg",
           type: "image",
           alt: "UF RISING Lab hardware testing",
-          caption: "Hardware & perception integration — Gainesville, FL",
+          caption: "Hardware & perception integration - Gainesville, FL",
           label: "UF · 03",
         },
       ] satisfies GallerySlide[],
@@ -250,20 +263,20 @@ export const DATA = {
     {
       company: "Palouse RoboSub",
       href: "https://robosub.eecs.wsu.edu/",
-      badges: ["AUV/ROV", "ROS 2"],
+      badges: ["AUV/ROV", "ROS 2", "Gazebo Harmonic"],
       location: "Pullman, WA",
-      title: "Autonomy & Simulation Lead",
+      title: "AUV Robotics Engineer - Computer Science & Mechanical Team",
       logoUrl: "/palouserobosub.png",
       start: "01/2024",
       end: "Present",
       description:
-        "Led development of GNCea: Gazebo Harmonic AUV/ROV simulator with custom C++ plugins (thrust allocation, buoyancy, hydrodynamic drag), 6-DOF teleop, and autonomy.",
+        "Placed 23rd/58 internationally at RoboSub 2026, beating Cornell, UMich, ERAU, Georgia Tech, NC State, and UCLA.\nDeveloped GNCea, an AUV/ROV sim for Palouse RoboSub, adopted/noticed by Gdansk Polytechnic University, Purdue, and WSU Bremerton.\nDeveloped a fire control system for the torpedo launcher: uses PnP to derive target tf relative to the AUV, then outputs cmd_vel to drive into firing position for a set torpedo range.",
       gallery: [
         {
           src: "/RS/guppyF26underwater.jpg",
           type: "image",
           alt: "Guppy AUV underwater testing",
-          caption: "Guppy AUV underwater run — RoboSub 2026",
+          caption: "Guppy AUV underwater run - RoboSub 2026",
           label: "RS · 01",
         },
         {
@@ -277,7 +290,7 @@ export const DATA = {
           src: "/RS/RS26participationcert.jpg",
           type: "image",
           alt: "RoboSub 2026 participation certificate",
-          caption: "2026 RoboNation RoboSub Competition — 23rd of 58 teams",
+          caption: "2026 RoboNation RoboSub Competition - 23rd of 58 teams",
           label: "RS · 03",
         },
       ] satisfies GallerySlide[],
@@ -285,14 +298,14 @@ export const DATA = {
     {
       company: "WSU Robotics Club",
       href: "https://robotics.wsu.edu/",
-      badges: ["Quadruped Robotics", "ROS 1"],
+      badges: ["Quadruped Robotics", "MuJoCo", "RL"],
       location: "Pullman, WA",
-      title: "CS Team Member",
+      title: "Quadruped Robotics Engineer - Computer Science Team",
       logoUrl: "/arm_logo.png",
       start: "01/2025",
-      end: "Present",
+      end: "12/2026",
       description:
-        "Developed a prototype quadruped inverse kinematics system using the MIT CHAMP/CHVMP gait framework and prototyped PPO-based standing and walking policies in MuJoCo.",
+        "Developed locomotion, kinematics, and reinforcement-learning control pipelines for the club's quadruped robotics platform on the Computer Science team.\n• Implemented quadruped inverse kinematics and gait generation using the CHAMP/CHVMP control framework.\n• Trained and evaluated PPO-based reinforcement-learning policies in MuJoCo to enable stable standing and walking gaits.\n• Supported simulation-to-hardware debugging and locomotion validation during team testing sessions.",
       gallery: [
         {
           src: "/WSURoboticsClub/MARSHALLE1-WALK1.mp4",
@@ -326,7 +339,7 @@ export const DATA = {
           src: "/LSPACE/lspacecompletion.jpg",
           type: "image",
           alt: "NASA L'SPACE Mission Concept Academy completion certificate",
-          caption: "Team 27 Venera Nova — Mission Concept Academy completion",
+          caption: "Team 27 Venera Nova - Mission Concept Academy completion",
           label: "L'SPACE · 01",
         },
       ] satisfies GallerySlide[],

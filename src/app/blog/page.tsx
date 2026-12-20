@@ -22,7 +22,7 @@ export default async function BlogPage() {
     <main className="mx-auto flex max-w-3xl flex-col space-y-6">
       <BlurFade delay={BLUR_FADE_DELAY}>
         <div className="liquid-glass rounded-md px-5 py-4">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="ra-gradient-text w-fit text-2xl font-semibold tracking-tight sm:text-3xl">
             Blog
           </h1>
         </div>
@@ -39,7 +39,7 @@ export default async function BlogPage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground tabular-nums">
                   {post.metadata.publishedAt}
                 </p>
-                <h2 className="text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-[#e03e3e]">
+                <h2 className="ra-gradient-text w-fit text-lg font-semibold tracking-tight">
                   {post.metadata.title}
                 </h2>
                 {post.metadata.summary && (
@@ -48,7 +48,7 @@ export default async function BlogPage() {
                   </p>
                 )}
               </div>
-              <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#e03e3e]" />
+              <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#f472b6]" />
             </Link>
           </BlurFade>
         ))}

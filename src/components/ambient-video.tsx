@@ -150,7 +150,7 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
               isReady ? "opacity-0" : "opacity-100"
             }`}
           >
-            <div className="h-full w-1/3 animate-[videoLoadSweep_1.4s_ease-in-out_infinite] bg-[#e03e3e]" />
+            <div className="h-full w-1/3 animate-[videoLoadSweep_1.4s_ease-in-out_infinite] bg-gradient-to-r from-[#3db8f5] via-[#8b9cf8] to-[#f26cb4]" />
           </div>
         )}
       </div>
@@ -161,7 +161,7 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
           onClick={togglePlayback}
           aria-label={isPaused ? "Play background video" : "Pause background video"}
           title={isPaused ? "Play background video" : "Pause background video"}
-          className="liquid-glass fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-sm px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/80 transition-colors hover:border-[#e03e3e]/60 hover:text-foreground sm:inline-flex"
+          className="liquid-glass fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-[2px] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-200 transition-colors hover:text-[#c084fc] sm:inline-flex"
         >
           {isPaused ? (
             <>

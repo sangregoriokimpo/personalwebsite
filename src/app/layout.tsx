@@ -7,8 +7,14 @@ import { cn } from "@/lib/utils";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -68,10 +74,10 @@ export default function RootLayout({
         >
           <TooltipProvider delayDuration={0}>
             <AmbientVideo
-              src="https://umck5bnj3zt3rclv.public.blob.vercel-storage.com/spacerobotics.mp4"
+              src="/spacerobotics-web.mp4"
               poster="/spacerobotics-poster.jpg"
             />
-            <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-28 pt-14 sm:px-8 sm:pt-20">
+            <div className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-24 pt-5 sm:px-6 sm:pb-28 sm:pt-6 md:px-8">
               {children}
             </div>
             <Navbar />
