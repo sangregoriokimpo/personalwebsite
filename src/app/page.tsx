@@ -52,94 +52,34 @@ export default function Page() {
           />
         </div>
 
-        <div className="liquid-glass relative flex flex-col gap-4 overflow-hidden rounded-[2px] p-5 sm:gap-5 sm:p-6 md:p-7">
+        <div className="liquid-glass relative flex flex-col gap-3 overflow-hidden rounded-[2px] p-4 sm:p-5">
           <CornerMarks />
-          <TopoCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-45" />
+          <TopoCanvas
+            showCompass
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+          />
 
-          <div className="relative z-10 grid grid-cols-1 items-center gap-5 md:grid-cols-12 md:gap-7">
-            <div className="space-y-3 md:col-span-7 md:space-y-3.5">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em]">
+          <div className="relative z-10 grid grid-cols-1 items-center gap-4 md:grid-cols-12 md:gap-6">
+            <div className="space-y-2 md:col-span-8 md:space-y-2.5">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] sm:text-[11px]">
                 <span className="ra-gradient-text">[ABOUT ME]</span>
                 <span className="ra-gradient-text">[{DATA.location}]</span>
               </div>
 
-              <div className="max-w-xl space-y-2.5 text-[13px] leading-relaxed text-zinc-200 sm:text-sm">
+              <div className="max-w-2xl space-y-2 text-xs leading-[1.55] text-zinc-200 sm:text-[13px]">
                 {DATA.summary.split("\n\n").map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
-                <a
-                  href="#experience"
-                  className="ra-gradient-btn group inline-flex items-center gap-2 rounded-[2px] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
-                >
-                  <span>View Experience</span>
-                  <span className="inline-block w-[1ch] text-center" aria-hidden="true">
-                    <span className="group-hover:hidden">↵</span>
-                    <span className="hidden group-hover:inline">↓</span>
-                  </span>
-                </a>
-
-                <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] sm:gap-x-4">
-                  <Link
-                    href={DATA.contact.social.GitHub.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
-                  >
-                    <span>GitHub</span>
-                    <span aria-hidden="true">↵</span>
-                  </Link>
-                  <Link
-                    href={DATA.contact.social.LinkedIn.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
-                  >
-                    <span>LinkedIn</span>
-                    <span aria-hidden="true">↵</span>
-                  </Link>
-                  <Link
-                    href={DATA.contact.social.YouTube.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
-                  >
-                    <span>YouTube</span>
-                    <span aria-hidden="true">↵</span>
-                  </Link>
-                  <Link
-                    href={DATA.contact.social.Discord.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
-                  >
-                    <span>Discord</span>
-                    <span aria-hidden="true">↵</span>
-                  </Link>
-                  <Link
-                    href={DATA.contact.social.Email.url}
-                    className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
-                  >
-                    <span>Email</span>
-                    <span aria-hidden="true">↵</span>
-                  </Link>
-                  <Link
-                    href={DATA.contact.social.Resume.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
-                  >
-                    <span>Resume</span>
-                    <span aria-hidden="true">↵</span>
-                  </Link>
-                </div>
-              </div>
+              <blockquote className="max-w-2xl font-mono text-[10px] italic leading-snug text-zinc-400 sm:text-[10.5px]">
+                &ldquo;The heavens beyond us are enormous beyond comprehension, and the further we penetrate them, the greater will be our human understanding of the great universal purpose, the Divine Will itself.&rdquo;
+                <span className="ml-1.5 not-italic text-zinc-500">- Wernher von Braun</span>
+              </blockquote>
             </div>
 
-            <div className="flex justify-center md:col-span-5 md:justify-end">
-              <div className="aspect-[4/3] w-full max-w-[260px] overflow-hidden rounded-[2px] shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:max-w-[300px] md:max-w-[320px]">
+            <div className="flex justify-center md:col-span-4 md:justify-end">
+              <div className="aspect-[4/3] w-full max-w-[240px] overflow-hidden rounded-[2px] shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:max-w-[260px] md:max-w-none">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={DATA.avatarUrl}
@@ -147,6 +87,74 @@ export default function Page() {
                   className="h-full w-full object-cover object-center"
                 />
               </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5 sm:flex-nowrap">
+            <a
+              href="#experience"
+              className="ra-gradient-btn group inline-flex shrink-0 items-center gap-2 rounded-[2px] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
+            >
+              <span>View Experience</span>
+              <span className="inline-block w-[1ch] text-center" aria-hidden="true">
+                <span className="group-hover:hidden">↵</span>
+                <span className="hidden group-hover:inline">↓</span>
+              </span>
+            </a>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[0.13em] sm:text-[11px]">
+              <Link
+                href={DATA.contact.social.GitHub.url}
+                target="_blank"
+                rel="noreferrer"
+                className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
+              >
+                <span>GitHub</span>
+                <span aria-hidden="true">↵</span>
+              </Link>
+              <Link
+                href={DATA.contact.social.LinkedIn.url}
+                target="_blank"
+                rel="noreferrer"
+                className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
+              >
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↵</span>
+              </Link>
+              <Link
+                href={DATA.contact.social.YouTube.url}
+                target="_blank"
+                rel="noreferrer"
+                className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
+              >
+                <span>YouTube</span>
+                <span aria-hidden="true">↵</span>
+              </Link>
+              <Link
+                href={DATA.contact.social.Discord.url}
+                target="_blank"
+                rel="noreferrer"
+                className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
+              >
+                <span>Discord</span>
+                <span aria-hidden="true">↵</span>
+              </Link>
+              <Link
+                href={DATA.contact.social.Email.url}
+                className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
+              >
+                <span>Email</span>
+                <span aria-hidden="true">↵</span>
+              </Link>
+              <Link
+                href={DATA.contact.social.Resume.url}
+                target="_blank"
+                rel="noreferrer"
+                className="ra-gradient-text inline-flex items-center gap-1 transition-opacity hover:opacity-75"
+              >
+                <span>Resume</span>
+                <span aria-hidden="true">↵</span>
+              </Link>
             </div>
           </div>
         </div>
