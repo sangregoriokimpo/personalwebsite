@@ -1,7 +1,5 @@
 "use client";
 
-import { CornerMarks } from "@/components/corner-marks";
-import { TopoCanvas } from "@/components/topo-canvas";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
@@ -99,12 +97,7 @@ export function GithubContributions({ username }: { username: string }) {
   }, [data]);
 
   return (
-    <div className="liquid-glass relative overflow-hidden rounded-[2px] p-4 sm:p-5">
-      <CornerMarks />
-      <TopoCanvas
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
-      />
-      <div className="relative z-10">
+    <div className="w-full">
       <div className="mb-2.5 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
         <div className="font-mono text-[11px] sm:text-xs">
           <Link
@@ -204,7 +197,6 @@ export function GithubContributions({ username }: { username: string }) {
           </div>
         </div>
       )}
-      </div>
     </div>
   );
 }

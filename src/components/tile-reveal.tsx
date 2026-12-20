@@ -27,8 +27,7 @@ export function TileReveal({
       const c = i % cols;
       const r = Math.floor(i / cols);
       const wave = (c + r) / Math.max(1, cols + rows - 2);
-      const jitter = (((Math.sin(i * 19.37 + 4.13) * 43758.5453) % 1) + 1) % 1;
-      return Math.round((wave * 0.24 + jitter * 0.16) * 1000) / 1000;
+      return Math.round(wave * 0.16 * 1000) / 1000;
     });
   }, [cols, rows]);
 
@@ -42,7 +41,7 @@ export function TileReveal({
 
     if (inView) {
       setRevealed(true);
-      const t = window.setTimeout(() => setShowGrid(false), 780);
+      const t = window.setTimeout(() => setShowGrid(false), 480);
       return () => window.clearTimeout(t);
     }
   }, [inView]);
@@ -68,7 +67,7 @@ export function TileReveal({
                 opacity: revealed ? 0 : 1,
                 transform: revealed ? "scale(0.9)" : "scale(1)",
                 transitionProperty: "opacity, transform",
-                transitionDuration: "300ms",
+                transitionDuration: "220ms",
                 transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
                 transitionDelay: revealed ? `${delay}s` : "0s",
               }}

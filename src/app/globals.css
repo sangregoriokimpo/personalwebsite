@@ -109,36 +109,14 @@
   color: transparent;
 }
 
-/* Exact RA-CAELUM SVG gradient button surface */
-.ra-gradient-btn {
-  background: linear-gradient(
-    90deg,
-    #3db8f5 0%,
-    #8b9cf8 45%,
-    #b085f0 70%,
-    #f26cb4 100%
-  );
-  color: #06080d;
-  border: none;
-  transition: filter 160ms ease, transform 160ms ease;
-}
-
-.ra-gradient-btn:hover {
-  filter: brightness(1.08);
-}
-
-.ra-gradient-btn:active {
-  transform: translateY(1px);
-}
-
-/* Dark smoked liquid-glass card surface over the ambient video */
+/* Dark smoked liquid-glass sheet surface over the ambient video */
 .dark .liquid-glass {
-  background: rgba(8, 10, 14, 0.18);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  background: rgba(8, 10, 14, 0.22);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
   border: none;
   border-radius: 2px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
 }
 
 @keyframes videoLoadSweep {
