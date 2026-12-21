@@ -73,13 +73,12 @@
 
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
   }
 
   body {
     @apply bg-background text-foreground;
     font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {

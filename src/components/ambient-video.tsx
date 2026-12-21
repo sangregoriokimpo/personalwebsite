@@ -161,7 +161,7 @@ export function AmbientVideo({ src, mobileSrc, poster }: AmbientVideoProps) {
       <div
         aria-hidden="true"
         style={{ transform: "translate3d(0,0,0)" }}
-        className="pointer-events-none fixed -bottom-8 -top-8 left-0 -z-20 w-full overflow-hidden bg-[#07080a] will-change-transform"
+        className="pointer-events-none fixed inset-x-0 -bottom-24 -top-24 -z-20 overflow-hidden bg-[#07080a] will-change-transform"
       >
         {!hasError && (
           <video
@@ -246,16 +246,16 @@ export function AmbientVideo({ src, mobileSrc, poster }: AmbientVideoProps) {
         <div
           role="group"
           aria-label="Select background video panel"
-          className="liquid-glass fixed right-3 top-3 z-40 inline-flex items-center overflow-hidden rounded-[2px] font-mono text-[10px] uppercase tracking-[0.12em]"
+          className="liquid-glass fixed right-3 top-3 z-40 inline-flex items-center rounded-[2px] font-mono text-[10px] uppercase tracking-[0.14em]"
         >
           <button
             type="button"
             onClick={() => setPanel("left")}
             aria-pressed={panel === "left"}
-            className={`px-2.5 py-1 transition-colors ${
+            className={`px-2.5 py-1.5 transition-opacity ${
               panel === "left"
-                ? "bg-white/15 text-white"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "ra-gradient-text font-semibold opacity-100"
+                : "text-zinc-400 opacity-70 hover:text-zinc-200 hover:opacity-100"
             }`}
           >
             L
@@ -265,10 +265,10 @@ export function AmbientVideo({ src, mobileSrc, poster }: AmbientVideoProps) {
             type="button"
             onClick={() => setPanel("right")}
             aria-pressed={panel === "right"}
-            className={`px-2.5 py-1 transition-colors ${
+            className={`px-2.5 py-1.5 transition-opacity ${
               panel === "right"
-                ? "bg-white/15 text-white"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "ra-gradient-text font-semibold opacity-100"
+                : "text-zinc-400 opacity-70 hover:text-zinc-200 hover:opacity-100"
             }`}
           >
             R

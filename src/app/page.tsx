@@ -52,7 +52,7 @@ export default function Page() {
       {/* LANDING — full viewport: 3D STL morph + SANGREGORIOKIMPO heading + bottom dock all visible on mobile & desktop */}
       <section
         id="hero"
-        className="flex h-[100svh] w-full flex-col items-center justify-center space-y-4 pb-20 pt-2 text-center sm:space-y-5 sm:pb-24"
+        className="flex min-h-[100lvh] w-full flex-col items-center justify-center space-y-4 pb-20 pt-2 text-center sm:space-y-5 sm:pb-24"
       >
         <MorphSculpture />
 
