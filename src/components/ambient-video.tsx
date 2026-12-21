@@ -21,7 +21,7 @@ export function AmbientVideo({ src, mobileSrc, poster }: AmbientVideoProps) {
   const [hasError, setHasError] = useState(false);
   const [activeSrc, setActiveSrc] = useState<string>(src);
   const [isNarrow, setIsNarrow] = useState(false);
-  const [panel, setPanel] = useState<"left" | "right">("right");
+  const [panel, setPanel] = useState<"left" | "right">("left");
 
   // Deterministic pseudo-random stagger so tiles disassemble cleanly without hydration mismatch
   const tileDelays = useMemo(() => {
@@ -161,7 +161,7 @@ export function AmbientVideo({ src, mobileSrc, poster }: AmbientVideoProps) {
       <div
         aria-hidden="true"
         style={{ transform: "translate3d(0,0,0)" }}
-        className="pointer-events-none fixed left-0 top-0 -z-20 h-[100lvh] w-full overflow-hidden bg-[#07080a] will-change-transform"
+        className="pointer-events-none fixed -bottom-8 -top-8 left-0 -z-20 w-full overflow-hidden bg-[#07080a] will-change-transform"
       >
         {!hasError && (
           <video
