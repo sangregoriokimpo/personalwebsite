@@ -37,6 +37,7 @@ public/IMG_4700.mp4
 
 # raw/uncompressed media originals (web-optimized versions are tracked instead)
 public/spacerobotics.mp4
+public/spacerobotics-web.mp4
 public/testrunfull.mp4
 public/RS/IMG_4700.MOV
 public/**/*.HEIC
@@ -49,3 +50,4 @@ public/Water Lily or Lotus Flower - 2784270/files/Water_Lilly.stl
 public/Water Lily or Lotus Flower - 2784270/files/Water_Lilly_-_Green_Stem.stl
 public/X37-B 3D model - 6389521/files/X-37.obj
 /website-opening.mp4
+public/weiqi_demo.mp4

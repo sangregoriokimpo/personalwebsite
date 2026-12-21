@@ -5,8 +5,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -74,7 +72,7 @@ export default function RootLayout({
         >
           <TooltipProvider delayDuration={0}>
             <AmbientVideo
-              src="/spacerobotics-web.mp4"
+              src="https://github.com/sangregoriokimpo/personalwebsite/releases/download/media/spacerobotics-web.mp4"
               poster="/spacerobotics-poster.jpg"
             />
             <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6 sm:pb-28 sm:pt-8">
@@ -83,8 +81,6 @@ export default function RootLayout({
             <Navbar />
           </TooltipProvider>
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );
