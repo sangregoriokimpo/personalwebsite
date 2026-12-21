@@ -382,12 +382,21 @@ export function MorphSculpture() {
       }
     };
 
-    // Load all real STL models directly (show the first model as soon as it finishes!)
+    // Load all real STL models in parallel — start rendering the very moment the
+    // fastest model finishes (X-37B is 128 KB -> ~50ms!), then slot the rest in order
     let started = false;
-    (async () => {
-      for (const spec of MODEL_SPECS) {
-        try {
-          const data = await fetchModelBuffers(spec);
+    const loadedByOrder: (GpuMesh | null)[] = MODEL_SPECS.map(() => null);
+
+    const rebuildOrder = () => {
+      gpuMeshes.length = 0;
+      for (const m of loadedByOrder) {
+        if (m) gpuMeshes.push(m);
+      }
+    };
+
+    MODEL_SPECS.forEach((spec, orderIdx) => {
+      fetchModelBuffers(spec)
+        .then((data) => {
           if (disposed) return;
           const posBuf = gl.createBuffer()!;
           gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
@@ -397,21 +406,23 @@ export function MorphSculpture() {
           gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
           gl.bufferData(gl.ARRAY_BUFFER, data.normals, gl.STATIC_DRAW);
 
-          gpuMeshes.push({
+          loadedByOrder[orderIdx] = {
             label: spec.label,
             posBuf,
             normBuf,
             vertexCount: data.vertexCount,
-          });
+          };
+          rebuildOrder();
+
           if (!started) {
             started = true;
             render();
           }
-        } catch {
-          // Skip if a file is missing
-        }
-      }
-    })();
+        })
+        .catch((err) => {
+          console.error(`[MorphSculpture] Failed to load ${spec.label}:`, err);
+        });
+    });
 
     return () => {
       disposed = true;
