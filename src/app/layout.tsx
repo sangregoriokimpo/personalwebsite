@@ -73,6 +73,7 @@ export default function RootLayout({
           <TooltipProvider delayDuration={0}>
             <AmbientVideo
               src="https://github.com/sangregoriokimpo/personalwebsite/releases/download/media/spacerobotics-web.mp4"
+              mobileSrc="/spacerobotics-mobile.mp4"
               poster="/spacerobotics-poster.jpg"
             />
             <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6 sm:pb-28 sm:pt-8">

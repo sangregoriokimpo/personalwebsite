@@ -49,14 +49,14 @@ export default function Page() {
 
   return (
     <main className="flex flex-col items-center space-y-14 sm:space-y-20">
-      {/* LANDING — full viewport: ONLY the large 3D STL morph + SANGREGORIOKIMPO heading */}
+      {/* LANDING — full viewport: 3D STL morph + SANGREGORIOKIMPO heading + bottom dock all visible on mobile & desktop */}
       <section
         id="hero"
-        className="flex min-h-[calc(100svh-5rem)] w-full flex-col items-center justify-center space-y-5 pb-14 text-center"
+        className="flex h-[100svh] w-full flex-col items-center justify-center space-y-4 pb-20 pt-2 text-center sm:space-y-5 sm:pb-24"
       >
         <MorphSculpture />
 
-        <div className="w-full max-w-2xl">
+        <div className="w-full max-w-[92%] sm:max-w-2xl">
           <h1 className="sr-only">
             {DATA.name} - {DATA.description}
           </h1>

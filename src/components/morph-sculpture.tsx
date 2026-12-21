@@ -438,7 +438,7 @@ export function MorphSculpture() {
 
   return (
     <div className="flex w-full flex-col items-center gap-2">
-      <div className="relative h-[42svh] w-full max-w-2xl sm:h-[56svh]">
+      <div className="relative h-[38svh] max-h-[340px] w-full max-w-2xl sm:h-[56svh] sm:max-h-none">
         <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
       </div>
       <span

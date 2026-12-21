@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 
 interface AmbientVideoProps {
   src: string;
+  mobileSrc?: string;
   poster?: string;
 }
 
@@ -12,19 +13,21 @@ const COLS = 12;
 const ROWS = 8;
 const TOTAL_TILES = COLS * ROWS;
 
-export function AmbientVideo({ src, poster }: AmbientVideoProps) {
+export function AmbientVideo({ src, mobileSrc, poster }: AmbientVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPaused, setIsPaused] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [showGrid, setShowGrid] = useState(true);
   const [hasError, setHasError] = useState(false);
+  const [activeSrc, setActiveSrc] = useState<string>(src);
+  const [isNarrow, setIsNarrow] = useState(false);
+  const [panel, setPanel] = useState<"left" | "right">("right");
 
   // Deterministic pseudo-random stagger so tiles disassemble cleanly without hydration mismatch
   const tileDelays = useMemo(() => {
     return Array.from({ length: TOTAL_TILES }, (_, i) => {
       const col = i % COLS;
       const row = Math.floor(i / COLS);
-      // Slight radial wave from center + deterministic scatter
       const cx = (COLS - 1) / 2;
       const cy = (ROWS - 1) / 2;
       const dist = Math.hypot(col - cx, row - cy) / Math.hypot(cx, cy);
@@ -32,6 +35,23 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
       return Math.round((dist * 0.42 + hash * 0.48) * 1000) / 1000;
     });
   }, []);
+
+  // Decide mobile vs desktop source & single-panel vs dual-panel layout
+  useEffect(() => {
+    const updateLayout = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      setIsNarrow(w / Math.max(1, h) < 1.1);
+      if (mobileSrc && w < 768) {
+        setActiveSrc(mobileSrc);
+      } else {
+        setActiveSrc(src);
+      }
+    };
+    updateLayout();
+    window.addEventListener("resize", updateLayout);
+    return () => window.removeEventListener("resize", updateLayout);
+  }, [src, mobileSrc]);
 
   const attemptPlay = () => {
     const video = videoRef.current;
@@ -53,6 +73,9 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
       video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
       video.setAttribute("webkit-playsinline", "");
+      // Disable Firefox / Chromium Picture-in-Picture miniplayer button
+      video.disablePictureInPicture = true;
+      video.setAttribute("disablepictureinpicture", "");
       if (video.readyState >= 2) {
         setIsReady(true);
       }
@@ -67,7 +90,6 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
       video?.pause();
     } else if (video) {
       attemptPlay();
-      // If mobile Low Power Mode / policy blocked initial autoplay, start on first tap
       startOnGesture = () => {
         if (video.paused) attemptPlay();
       };
@@ -82,7 +104,6 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
     };
     document.addEventListener("visibilitychange", onVisibility);
 
-    // Fallback so the grid always clears even on slow networks
     const fallback = window.setTimeout(() => {
       setIsReady(true);
     }, 2500);
@@ -105,7 +126,7 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
         window.removeEventListener("pointerdown", startOnGesture);
       }
     };
-  }, []);
+  }, [activeSrc]);
 
   useEffect(() => {
     if (!isReady) return;
@@ -128,6 +149,13 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
     }
   };
 
+  // On wide screens show both panels centered; on narrow screens show Left (25%) or Right (75%)
+  const objectPosition = isNarrow
+    ? panel === "left"
+      ? "25% 50%"
+      : "75% 50%"
+    : "50% 50%";
+
   return (
     <>
       <div
@@ -137,14 +165,21 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
       >
         {!hasError && (
           <video
+            key={activeSrc}
             ref={videoRef}
-            src={src}
+            src={activeSrc}
             autoPlay
             loop
             muted
             playsInline
+            disablePictureInPicture
+            controlsList="nodownload noplaybackrate noremoteplayback"
             preload="auto"
             poster={poster}
+            style={{
+              objectPosition,
+              transition: "object-position 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 1400ms cubic-bezier(0.16, 1, 0.3, 1)",
+            }}
             onLoadedData={() => {
               setIsReady(true);
               attemptPlay();
@@ -154,10 +189,15 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
               attemptPlay();
             }}
             onError={() => {
-              setHasError(true);
-              setIsReady(true);
+              // If mobileSrc isn't available yet, fall back cleanly to the main desktop src
+              if (mobileSrc && activeSrc === mobileSrc) {
+                setActiveSrc(src);
+              } else {
+                setHasError(true);
+                setIsReady(true);
+              }
             }}
-            className={`h-full w-full object-cover object-center transition-transform duration-[1400ms] [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+            className={`h-full w-full object-cover will-change-transform ${
               isReady ? "scale-100" : "scale-[1.04]"
             }`}
           />
@@ -200,6 +240,41 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
           </div>
         )}
       </div>
+
+      {/* Narrow-screen L/R viewport panel toggle (only when screen can't fit both panels) */}
+      {!hasError && isNarrow && (
+        <div
+          role="group"
+          aria-label="Select background video panel"
+          className="liquid-glass fixed right-3 top-3 z-40 inline-flex items-center overflow-hidden rounded-[2px] font-mono text-[10px] uppercase tracking-[0.12em]"
+        >
+          <button
+            type="button"
+            onClick={() => setPanel("left")}
+            aria-pressed={panel === "left"}
+            className={`px-2.5 py-1 transition-colors ${
+              panel === "left"
+                ? "bg-white/15 text-white"
+                : "text-zinc-400 hover:text-zinc-200"
+            }`}
+          >
+            L
+          </button>
+          <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={() => setPanel("right")}
+            aria-pressed={panel === "right"}
+            className={`px-2.5 py-1 transition-colors ${
+              panel === "right"
+                ? "bg-white/15 text-white"
+                : "text-zinc-400 hover:text-zinc-200"
+            }`}
+          >
+            R
+          </button>
+        </div>
+      )}
 
       {!hasError && (
         <button
