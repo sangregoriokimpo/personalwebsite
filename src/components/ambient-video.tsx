@@ -35,16 +35,41 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video && video.readyState >= 2) {
-      setIsReady(true);
+    if (video) {
+      // Ensure iOS Safari & Android Chrome see muted/playsinline as real DOM attributes
+      video.defaultMuted = true;
+      video.muted = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      if (video.readyState >= 2) {
+        setIsReady(true);
+      }
     }
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let startOnGesture: (() => void) | null = null;
     if (mediaQuery.matches) {
       setIsPaused(true);
       setIsReady(true);
       setShowGrid(false);
       video?.pause();
+    } else if (video) {
+      video
+        .play()
+        .then(() => setIsPaused(false))
+        .catch(() => {
+          // If mobile Low Power Mode / policy blocked initial autoplay, start on first tap
+          startOnGesture = () => {
+            video.muted = true;
+            video
+              .play()
+              .then(() => setIsPaused(false))
+              .catch(() => {});
+          };
+          window.addEventListener("touchstart", startOnGesture, { once: true, passive: true });
+          window.addEventListener("pointerdown", startOnGesture, { once: true, passive: true });
+        });
     }
 
     // Fallback so the grid always clears even on slow networks
@@ -64,6 +89,10 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
     return () => {
       window.clearTimeout(fallback);
       mediaQuery.removeEventListener("change", handleChange);
+      if (startOnGesture) {
+        window.removeEventListener("touchstart", startOnGesture);
+        window.removeEventListener("pointerdown", startOnGesture);
+      }
     };
   }, []);
 
@@ -97,11 +126,11 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
         {!hasError && (
           <video
             ref={videoRef}
-            autoPlay={!isPaused}
+            autoPlay
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             poster={poster}
             onLoadedData={() => setIsReady(true)}
             onCanPlay={() => setIsReady(true)}

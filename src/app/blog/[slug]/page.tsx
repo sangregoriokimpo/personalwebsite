@@ -20,6 +20,7 @@ export async function generateMetadata({
   };
 }): Promise<Metadata | undefined> {
   const post = await getPost(params.slug);
+  if (!post) return undefined;
 
   const {
     title,
@@ -91,13 +92,13 @@ export default async function Blog({
 
       <Link
         href="/blog"
-        className="liquid-glass inline-flex items-center gap-2 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/85 transition-colors hover:border-[#e03e3e]/60 hover:text-foreground"
+        className="liquid-glass inline-flex items-center gap-2 rounded-[2px] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-200 transition-colors hover:bg-white/[0.06] hover:text-white"
       >
         <ArrowLeft className="size-3.5" />
         <span>Back to Blog</span>
       </Link>
 
-      <div className="liquid-glass rounded-md p-6 sm:p-8">
+      <div className="liquid-glass rounded-[2px] p-6 sm:p-8">
         <header className="mb-8 border-b border-white/[0.1] pb-5">
           <Suspense fallback={<p className="h-5" />}>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">

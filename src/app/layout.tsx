@@ -77,7 +77,7 @@ export default function RootLayout({
               src="/spacerobotics-web.mp4"
               poster="/spacerobotics-poster.jpg"
             />
-            <div className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-24 pt-5 sm:px-6 sm:pb-28 sm:pt-6 md:px-8">
+            <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6 sm:pb-28 sm:pt-8">
               {children}
             </div>
             <Navbar />

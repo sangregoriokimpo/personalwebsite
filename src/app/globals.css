@@ -76,9 +76,14 @@
   }
 
   body {
-    @apply bg-background text-foreground selection:bg-foreground/15 selection:text-foreground;
+    @apply bg-background text-foreground;
     font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(139, 156, 248, 0.38);
+    color: #ffffff;
   }
 }
 

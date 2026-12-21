@@ -43,3 +43,9 @@ public/**/*.HEIC
 public/**/*.heic
 public/**/*.mov
 public/**/*.MOV
+
+# unused duplicate 3D model files (only the active visual STLs are tracked)
+public/Water Lily or Lotus Flower - 2784270/files/Water_Lilly.stl
+public/Water Lily or Lotus Flower - 2784270/files/Water_Lilly_-_Green_Stem.stl
+public/X37-B 3D model - 6389521/files/X-37.obj
+/website-opening.mp4

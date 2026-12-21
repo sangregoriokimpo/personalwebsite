@@ -53,6 +53,7 @@ export default function Navbar() {
                 <TooltipTrigger asChild>
                   <Link
                     href={item.href}
+                    prefetch={true}
                     aria-label={item.label}
                     style={{ color }}
                     className={cn(

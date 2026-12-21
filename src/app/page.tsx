@@ -1,8 +1,18 @@
 import { GithubContributions } from "@/components/github-contributions";
 import { MissionTimeline } from "@/components/mission-timeline";
-import { ProjectCard } from "@/components/project-card";
+import { MorphSculpture } from "@/components/morph-sculpture";
+import { ProjectCategory, ProjectTimeline } from "@/components/project-timeline";
 import { ResumeCard } from "@/components/resume-card";
 import { DATA } from "@/data/resume";
+import { execSync } from "node:child_process";
+
+function getLastUpdated(): string {
+  try {
+    return execSync("git log -1 --format=%cs", { encoding: "utf8" }).trim();
+  } catch {
+    return "2026-12-20";
+  }
+}
 
 function SectionHeader({
   title,
@@ -12,27 +22,41 @@ function SectionHeader({
   svgSrc: string;
 }) {
   return (
-    <div className="mb-3 flex flex-col gap-1.5">
-      <h2 className="shrink-0">
+    <div className="mb-6 flex flex-col items-center gap-2 text-center">
+      <h2>
         <span className="sr-only">{title}</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={svgSrc}
           alt={title}
-          className="h-5 w-auto max-w-full object-contain sm:h-6 md:h-7"
+          className="mx-auto h-5 w-auto max-w-full object-contain sm:h-6"
         />
       </h2>
-      <div className="ra-gradient-line w-full" aria-hidden="true" />
+      <div
+        aria-hidden="true"
+        className="h-px w-32 opacity-70"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 0%, #3db8f5 25%, #8b9cf8 50%, #f26cb4 75%, transparent 100%)",
+        }}
+      />
     </div>
   );
 }
 
 export default function Page() {
+  const lastUpdated = getLastUpdated();
+
   return (
-    <main className="flex flex-col space-y-10 sm:space-y-14">
-      {/* HERO — masthead floats directly over the orbital video; slim glass intro */}
-      <section id="hero" className="space-y-4 pt-2 sm:space-y-5 sm:pt-4">
-        <div>
+    <main className="flex flex-col items-center space-y-14 sm:space-y-20">
+      {/* LANDING — full viewport: ONLY the large 3D STL morph + SANGREGORIOKIMPO heading */}
+      <section
+        id="hero"
+        className="flex min-h-[calc(100svh-5rem)] w-full flex-col items-center justify-center space-y-5 pb-14 text-center"
+      >
+        <MorphSculpture />
+
+        <div className="w-full max-w-2xl">
           <h1 className="sr-only">
             {DATA.name} - {DATA.description}
           </h1>
@@ -40,68 +64,63 @@ export default function Page() {
           <img
             src="/sangregoriokimpo-banner.svg"
             alt="sangregoriokimpo - Gregory Jabido - MechE + EECS @WSU, Robotics, Astronautics, GN&C & Simulation"
-            className="mx-auto h-auto max-h-[16svh] w-full max-w-full object-contain sm:max-h-[18svh]"
+            className="mx-auto h-auto w-full object-contain"
           />
         </div>
+      </section>
 
-        <div className="liquid-glass p-4 sm:p-5">
-          <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12 md:gap-6">
-            <div className="space-y-2 md:col-span-8">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] sm:text-[11px]">
-                <span className="ra-gradient-text">[ABOUT ME]</span>
-                <span className="ra-gradient-text">[{DATA.location}]</span>
-              </div>
+      {/* INTRO + GITHUB CHART (below the fold) */}
+      <section className="flex w-full flex-col items-center space-y-6 text-center">
 
-              <div className="max-w-2xl space-y-1.5 text-xs leading-[1.55] text-zinc-200 sm:text-[13px]">
-                {DATA.summary.split("\n\n").map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-
-              <blockquote className="max-w-2xl font-mono text-[10px] italic leading-snug text-zinc-400 sm:text-[10.5px]">
-                &ldquo;The heavens beyond us are enormous beyond comprehension, and the further we penetrate them, the greater will be our human understanding of the great universal purpose, the Divine Will itself.&rdquo;
-                <span className="mt-0.5 block not-italic text-zinc-500">
-                  - Wernher von Braun
-                </span>
-              </blockquote>
-
-              <div className="pt-0.5">
-                <a
-                  href="#experience"
-                  className="group inline-flex shrink-0 items-center gap-2 border-b border-white/25 pb-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-200 transition-colors hover:border-[#8b9cf8] hover:text-white"
-                >
-                  <span>View Experience</span>
-                  <span
-                    className="inline-block w-[1ch] text-center text-[#8b9cf8]"
-                    aria-hidden="true"
-                  >
-                    <span className="group-hover:hidden">↵</span>
-                    <span className="hidden group-hover:inline">↓</span>
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div className="flex justify-center md:col-span-4 md:justify-end">
-              <div className="aspect-[4/3] w-full max-w-[220px] overflow-hidden rounded-[2px] shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:max-w-[250px] md:max-w-none">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={DATA.avatarUrl}
-                  alt={DATA.name}
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-            </div>
+        <div className="flex flex-col items-center space-y-4">
+          <div className="size-24 overflow-hidden rounded-[2px] shadow-[0_14px_34px_rgba(0,0,0,0.5)] sm:size-28">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={DATA.avatarUrl}
+              alt={DATA.name}
+              className="h-full w-full object-cover object-center"
+            />
           </div>
+
+          <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] sm:text-[11px]">
+            <span className="ra-gradient-text">[ABOUT ME]</span>
+            <span className="ra-gradient-text">[{DATA.location}]</span>
+          </div>
+
+          <div className="liquid-glass max-w-xl space-y-2.5 p-5 text-xs leading-[1.6] text-zinc-200 sm:p-6 sm:text-[13px]">
+            {DATA.summary.split("\n\n").map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+            <blockquote className="pt-2 font-mono text-[10px] italic leading-snug text-zinc-400 sm:text-[10.5px]">
+              &ldquo;The heavens beyond us are enormous beyond comprehension, and the further we penetrate them, the greater will be our human understanding of the great universal purpose, the Divine Will itself.&rdquo;
+              <span className="mt-0.5 block not-italic text-zinc-500">
+                - Wernher von Braun
+              </span>
+            </blockquote>
+          </div>
+
+          <a
+            href="#experience"
+            className="group inline-flex items-center gap-2 border-b border-white/25 pb-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-200 transition-colors hover:border-[#8b9cf8] hover:text-white"
+          >
+            <span>View Experience</span>
+            <span
+              className="inline-block w-[1ch] text-center text-[#8b9cf8]"
+              aria-hidden="true"
+            >
+              <span className="group-hover:hidden">↵</span>
+              <span className="hidden group-hover:inline">↓</span>
+            </span>
+          </a>
         </div>
 
-        <div className="liquid-glass p-4 sm:p-5">
+        <div className="liquid-glass w-full max-w-2xl p-4 sm:p-5">
           <GithubContributions username="sangregoriokimpo" />
         </div>
       </section>
 
-      {/* PROFESSIONAL EXPERIENCE — interactive horizontal logo timeline (Most Recent -> Past) */}
-      <section id="experience" className="scroll-mt-16">
+      {/* PROFESSIONAL EXPERIENCE — centered vertical logo timeline */}
+      <section id="experience" className="w-full scroll-mt-16">
         <SectionHeader
           title="Professional Experience"
           svgSrc="/section-professional-experience.svg"
@@ -109,8 +128,8 @@ export default function Page() {
         <MissionTimeline items={DATA.work} />
       </section>
 
-      {/* RELEVANT EXPERIENCE — interactive horizontal logo timeline (Most Recent -> Past) */}
-      <section id="teams" className="scroll-mt-16">
+      {/* RELEVANT EXPERIENCE — centered vertical logo timeline */}
+      <section id="teams" className="w-full scroll-mt-16">
         <SectionHeader
           title="Relevant Experience"
           svgSrc="/section-relevant-experience.svg"
@@ -131,62 +150,69 @@ export default function Page() {
         />
       </section>
 
-      {/* PROJECTS — compact frosted-glass gallery */}
-      <section id="projects" className="scroll-mt-16">
+      {/* PROJECTS — centered vertical category timeline */}
+      <section id="projects" className="w-full scroll-mt-16">
         <SectionHeader title="Projects" svgSrc="/section-projects.svg" />
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {DATA.projects.map((project) => (
-            <div key={project.title} className="liquid-glass p-4 sm:p-5">
-              <ProjectCard
-                href={project.href}
-                title={project.title}
-                description={project.description}
-                dates={project.dates}
-                tags={project.technologies}
-                image={project.image}
-                video={project.video}
-                slides={"slides" in project ? project.slides : undefined}
-                transparentImage={
-                  "transparentImage" in project
-                    ? project.transparentImage
-                    : false
-                }
-                links={project.links}
-              />
-            </div>
-          ))}
-        </div>
+        <ProjectTimeline
+          categories={
+            [
+              {
+                id: "robosub",
+                label: "Guppy & GNCea",
+                period: "Jan 2025 - Present",
+                iconUrls: ["/guppy.png", "/gncealogo.png"],
+                transparentIcon: true,
+                projects: DATA.projects.filter((p) =>
+                  /guppy|gncea/i.test(p.title)
+                ),
+              },
+              {
+                id: "f1tenth",
+                label: "F1Tenth",
+                period: "Dec 2025 - Present",
+                iconUrls: ["/car.png"],
+                projects: DATA.projects.filter((p) => /f1tenth/i.test(p.title)),
+              },
+              {
+                id: "verilog",
+                label: "Verilog",
+                period: "Aug 2024 - Dec 2024",
+                iconUrls: ["/blackboard.png"],
+                projects: DATA.projects.filter((p) => /verilog/i.test(p.title)),
+              },
+            ] satisfies ProjectCategory[]
+          }
+        />
       </section>
 
-      {/* EDUCATION & TECHNICAL STACK */}
+      {/* ACADEMIC & TOOLS — centered compact stack */}
       <section
         id="education"
-        className="scroll-mt-16 grid grid-cols-1 items-stretch gap-5 md:grid-cols-12"
+        className="w-full max-w-xl scroll-mt-16 space-y-10 text-center"
       >
-        <div className="flex flex-col md:col-span-6">
+        <div>
           <SectionHeader title="Academic" svgSrc="/section-academics.svg" />
-          <div className="liquid-glass flex flex-1 items-center p-5 sm:p-6">
+          <div className="p-2 text-left">
             {DATA.education.map((education) => (
-              <div key={education.school} className="w-full">
-                <ResumeCard
-                  href={education.href}
-                  logoUrl={education.logoUrl}
-                  altText={education.school}
-                  title={education.school}
-                  subtitle={education.degree}
-                  period={`${education.start} - ${education.end}`}
-                />
-              </div>
+              <ResumeCard
+                key={education.school}
+                href={education.href}
+                logoUrl={education.logoUrl}
+                altText={education.school}
+                title={education.school}
+                subtitle={education.degree}
+                period={`${education.start} - ${education.end}`}
+              />
             ))}
           </div>
         </div>
 
-        <div className="flex flex-col md:col-span-6">
+        <div>
           <SectionHeader
             title="Tools & Languages"
             svgSrc="/section-tools-languages.svg"
           />
-          <div className="liquid-glass flex flex-1 flex-wrap content-center gap-x-3 gap-y-2 p-5 font-mono text-[11px] uppercase tracking-[0.04em] sm:p-6">
+          <div className="flex flex-wrap justify-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.04em]">
             {DATA.skills.map((skill) => (
               <span key={skill} className="ra-gradient-text">
                 [{skill}]
@@ -194,6 +220,11 @@ export default function Page() {
             ))}
           </div>
         </div>
+
+        {/* 90s archive telemetry footer */}
+        <footer className="border-t border-white/10 pt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+          LAST UPDATED: {lastUpdated} · EVERETT, WA
+        </footer>
       </section>
     </main>
   );

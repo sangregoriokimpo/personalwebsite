@@ -70,7 +70,7 @@ export const DATA = {
       },
       Discord: {
         name: "Discord (xdddddddddddddddddddddddddddd)",
-        url: "https://discord.com/users/xdddddddddddddddddddddddddddd",
+        url: "https://discord.com/users/930634724676870174",
         icon: Icons.discord,
         navbar: true,
       },
