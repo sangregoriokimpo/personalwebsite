@@ -56,16 +56,22 @@ export default function Page() {
       >
         <MorphSculpture />
 
-        <div className="w-full max-w-[92%] sm:max-w-2xl">
+        <div className="w-full max-w-[92%] space-y-1.5 sm:max-w-2xl sm:space-y-2">
           <h1 className="sr-only">
             {DATA.name} - {DATA.description}
           </h1>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/sangregoriokimpo-banner.svg"
-            alt="sangregoriokimpo - Gregory Jabido - MechE + EECS @WSU, Robotics, Astronautics, GN&C & Simulation"
+            alt="sangregoriokimpo"
             className="mx-auto h-auto w-full object-contain"
           />
+          <p className="ra-gradient-text font-mono text-base font-bold tracking-[0.22em] sm:text-xl">
+            {DATA.name}
+          </p>
+          <p className="font-mono text-[10.5px] tracking-[0.06em] text-[#a78bfa] sm:text-xs">
+            {DATA.description}
+          </p>
         </div>
       </section>
 
