@@ -33,6 +33,17 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
     });
   }, []);
 
+  const attemptPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.muted = true;
+    video
+      .play()
+      .then(() => setIsPaused(false))
+      .catch(() => {});
+  };
+
   useEffect(() => {
     const video = videoRef.current;
     if (video) {
@@ -55,22 +66,21 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
       setShowGrid(false);
       video?.pause();
     } else if (video) {
-      video
-        .play()
-        .then(() => setIsPaused(false))
-        .catch(() => {
-          // If mobile Low Power Mode / policy blocked initial autoplay, start on first tap
-          startOnGesture = () => {
-            video.muted = true;
-            video
-              .play()
-              .then(() => setIsPaused(false))
-              .catch(() => {});
-          };
-          window.addEventListener("touchstart", startOnGesture, { once: true, passive: true });
-          window.addEventListener("pointerdown", startOnGesture, { once: true, passive: true });
-        });
+      attemptPlay();
+      // If mobile Low Power Mode / policy blocked initial autoplay, start on first tap
+      startOnGesture = () => {
+        if (video.paused) attemptPlay();
+      };
+      window.addEventListener("touchstart", startOnGesture, { once: true, passive: true });
+      window.addEventListener("pointerdown", startOnGesture, { once: true, passive: true });
     }
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible" && video?.paused) {
+        attemptPlay();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
     // Fallback so the grid always clears even on slow networks
     const fallback = window.setTimeout(() => {
@@ -89,6 +99,7 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
     return () => {
       window.clearTimeout(fallback);
       mediaQuery.removeEventListener("change", handleChange);
+      document.removeEventListener("visibilitychange", onVisibility);
       if (startOnGesture) {
         window.removeEventListener("touchstart", startOnGesture);
         window.removeEventListener("pointerdown", startOnGesture);
@@ -121,19 +132,27 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-20 overflow-hidden bg-[#07080a]"
+        style={{ transform: "translate3d(0,0,0)" }}
+        className="pointer-events-none fixed left-0 top-0 -z-20 h-[100lvh] w-full overflow-hidden bg-[#07080a] will-change-transform"
       >
         {!hasError && (
           <video
             ref={videoRef}
+            src={src}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
             poster={poster}
-            onLoadedData={() => setIsReady(true)}
-            onCanPlay={() => setIsReady(true)}
+            onLoadedData={() => {
+              setIsReady(true);
+              attemptPlay();
+            }}
+            onCanPlay={() => {
+              setIsReady(true);
+              attemptPlay();
+            }}
             onError={() => {
               setHasError(true);
               setIsReady(true);
@@ -141,9 +160,7 @@ export function AmbientVideo({ src, poster }: AmbientVideoProps) {
             className={`h-full w-full object-cover object-center transition-transform duration-[1400ms] [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
               isReady ? "scale-100" : "scale-[1.04]"
             }`}
-          >
-            <source src={src} type="video/mp4" />
-          </video>
+          />
         )}
 
         {/* Square-tile assembly reveal overlay */}

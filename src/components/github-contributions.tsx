@@ -152,25 +152,28 @@ export function GithubContributions({ username }: { username: string }) {
           ))}
         </div>
       ) : (
-        <div className="overflow-x-auto pb-1">
-          <div className="inline-flex min-w-full flex-col gap-1">
-            {/* Month labels */}
+        <div className="overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex w-full min-w-[520px] flex-col gap-1">
+            {/* Month labels aligned by exact column percentage */}
             <div className="relative h-3.5 text-[10px]">
               {monthLabels.map((m, i) => (
                 <span
                   key={`${m.label}-${i}`}
-                  className="ra-gradient-text absolute top-0 font-mono"
-                  style={{ left: `${m.col * 14}px` }}
+                  className="ra-gradient-text absolute top-0 whitespace-nowrap font-mono"
+                  style={{ left: `${(m.col / weeks.length) * 100}%` }}
                 >
                   {m.label}
                 </span>
               ))}
             </div>
 
-            {/* Contribution matrix */}
-            <div className="flex gap-[3px]">
+            {/* Responsive contribution matrix — fits 100% cleanly on desktop */}
+            <div className="grid w-full grid-flow-col auto-cols-fr gap-[2px] sm:gap-[3px]">
               {weeks.map((week, colIdx) => (
-                <div key={colIdx} className="flex flex-col gap-[3px]">
+                <div
+                  key={colIdx}
+                  className="grid grid-rows-7 gap-[2px] sm:gap-[3px]"
+                >
                   {week.map((day, rowIdx) =>
                     day ? (
                       <div
@@ -178,7 +181,7 @@ export function GithubContributions({ username }: { username: string }) {
                         title={`${day.count} contribution${
                           day.count === 1 ? "" : "s"
                         } on ${day.date}`}
-                        className="size-[11px] rounded-[2px] transition-transform hover:scale-125"
+                        className="aspect-square w-full rounded-[2px] transition-transform hover:scale-125"
                         style={{
                           backgroundColor:
                             LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0],
@@ -187,7 +190,7 @@ export function GithubContributions({ username }: { username: string }) {
                     ) : (
                       <div
                         key={`blank-${colIdx}-${rowIdx}`}
-                        className="size-[11px]"
+                        className="aspect-square w-full"
                       />
                     )
                   )}
