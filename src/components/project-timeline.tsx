@@ -45,14 +45,10 @@ export function ProjectTimeline({ categories }: ProjectTimelineProps) {
 
   return (
     <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-      {/* Centered vertical RA-CAELUM gradient spine */}
+      {/* Centered vertical dashed hairline spine */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-4 left-1/2 top-4 w-px -translate-x-1/2 opacity-40"
-        style={{
-          background:
-            "linear-gradient(180deg, #3db8f5 0%, #8b9cf8 45%, #b085f0 70%, #f26cb4 100%)",
-        }}
+        className="pointer-events-none absolute bottom-4 left-1/2 top-4 w-px -translate-x-1/2 border-l border-dashed border-white/20"
       />
 
       <div className="relative z-10 flex w-full flex-col items-center gap-5">
@@ -77,17 +73,17 @@ export function ProjectTimeline({ categories }: ProjectTimelineProps) {
                   {cat.iconUrls.map((src, i) => (
                     <span
                       key={src}
-                      className={`flex size-16 items-center justify-center overflow-hidden rounded-[2px] border p-1.5 transition-all duration-200 sm:size-20 ${
+                      className={`flex size-16 items-center justify-center overflow-hidden rounded-[2px] p-1 transition-opacity duration-150 sm:size-20 ${
                         isSelected
-                          ? "border-[#8b9cf8] bg-black/75"
-                          : "border-white/15 bg-black/45 group-hover:border-white/45"
+                          ? "opacity-100 ring-1 ring-white/40"
+                          : "opacity-90 group-hover:opacity-100"
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={src}
                         alt={cat.projects[i]?.title ?? cat.label}
-                        className={`h-full w-full ${
+                        className={`h-full w-full drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)] ${
                           cat.transparentIcon ? "object-contain" : "object-cover"
                         }`}
                       />
@@ -97,8 +93,8 @@ export function ProjectTimeline({ categories }: ProjectTimelineProps) {
                 <span
                   className={`text-xs font-medium leading-tight transition-colors ${
                     isSelected
-                      ? "ra-gradient-text"
-                      : "text-zinc-100 group-hover:text-white"
+                      ? "text-white underline underline-offset-4"
+                      : "text-zinc-200 group-hover:text-white"
                   }`}
                 >
                   {cat.label}
@@ -114,7 +110,7 @@ export function ProjectTimeline({ categories }: ProjectTimelineProps) {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.12, ease: "easeOut" }}
                     className="w-full overflow-hidden"
                   >
                     <div className="liquid-glass relative mt-3 p-5 text-left sm:p-6">

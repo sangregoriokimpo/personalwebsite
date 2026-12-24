@@ -37,14 +37,10 @@ export function MissionTimeline({ items }: MissionTimelineProps) {
 
   return (
     <div className="relative mx-auto flex max-w-xl flex-col items-center">
-      {/* Centered vertical RA-CAELUM gradient spine */}
+      {/* Centered vertical dashed hairline spine */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-4 left-1/2 top-4 w-px -translate-x-1/2 opacity-40"
-        style={{
-          background:
-            "linear-gradient(180deg, #3db8f5 0%, #8b9cf8 45%, #b085f0 70%, #f26cb4 100%)",
-        }}
+        className="pointer-events-none absolute bottom-4 left-1/2 top-4 w-px -translate-x-1/2 border-l border-dashed border-white/20"
       />
 
       <div className="relative z-10 flex w-full flex-col items-center gap-4">
@@ -85,17 +81,17 @@ export function MissionTimeline({ items }: MissionTimelineProps) {
                 }}
               >
                 <span
-                  className={`flex size-16 items-center justify-center rounded-[2px] border p-2 transition-all duration-200 sm:size-20 ${
+                  className={`flex size-16 items-center justify-center rounded-[2px] p-2 transition-opacity duration-150 sm:size-20 ${
                     isSelected
-                      ? "border-[#8b9cf8] bg-black/75"
-                      : "border-white/15 bg-black/45 group-hover:border-white/45"
+                      ? "opacity-100 ring-1 ring-white/40"
+                      : "opacity-90 group-hover:opacity-100"
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.logoUrl}
                     alt={item.company}
-                    className={`h-full w-full object-contain ${
+                    className={`h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)] ${
                       item.logoUrl.includes("lspace") ? "invert" : ""
                     }`}
                   />
@@ -103,8 +99,8 @@ export function MissionTimeline({ items }: MissionTimelineProps) {
                 <span
                   className={`text-xs font-medium leading-tight transition-colors ${
                     isSelected
-                      ? "ra-gradient-text"
-                      : "text-zinc-100 group-hover:text-white"
+                      ? "text-white underline underline-offset-4"
+                      : "text-zinc-200 group-hover:text-white"
                   }`}
                 >
                   {shortName}
@@ -121,7 +117,7 @@ export function MissionTimeline({ items }: MissionTimelineProps) {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.12, ease: "easeOut" }}
                     className="w-full overflow-hidden"
                   >
                     <div className="liquid-glass relative mt-3 p-5 text-left sm:p-6">
@@ -147,27 +143,25 @@ export function MissionTimeline({ items }: MissionTimelineProps) {
                             <span className="tabular-nums text-zinc-300">
                               {item.start} - {item.end ?? "Present"}
                             </span>
-                            <span className="ra-gradient-text">
+                            <span className="text-zinc-400">
                               [{item.location}]
                             </span>
                           </div>
-                          <h3 className="text-base font-semibold leading-snug">
+                          <h3 className="text-base font-semibold leading-snug text-zinc-100">
                             {item.href ? (
                               <Link
                                 href={item.href}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-baseline gap-1.5 transition-opacity hover:opacity-85"
+                                className="inline-flex items-baseline gap-1.5 transition-opacity hover:opacity-80"
                               >
-                                <span className="ra-gradient-text">
+                                <span className="underline decoration-white/30 underline-offset-4">
                                   {item.company}
                                 </span>
-                                <ArrowUpRight className="size-3.5 shrink-0 translate-y-[1px] text-[#c084fc]" />
+                                <ArrowUpRight className="size-3.5 shrink-0 translate-y-[1px] text-zinc-400" />
                               </Link>
                             ) : (
-                              <span className="ra-gradient-text">
-                                {item.company}
-                              </span>
+                              <span>{item.company}</span>
                             )}
                           </h3>
                           <p className="text-xs font-medium text-zinc-300">

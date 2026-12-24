@@ -34,11 +34,7 @@ function SectionHeader({
       </h2>
       <div
         aria-hidden="true"
-        className="h-px w-32 opacity-70"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, #3db8f5 25%, #8b9cf8 50%, #f26cb4 75%, transparent 100%)",
-        }}
+        className="h-px w-24 bg-white/20"
       />
     </div>
   );
@@ -66,10 +62,10 @@ export default function Page() {
             alt="sangregoriokimpo"
             className="mx-auto h-auto w-full object-contain"
           />
-          <p className="ra-gradient-text font-mono text-base font-bold tracking-[0.22em] sm:text-xl">
+          <p className="font-mono text-base font-bold tracking-[0.22em] text-zinc-100 sm:text-xl">
             {DATA.name}
           </p>
-          <p className="font-mono text-[10.5px] tracking-[0.06em] text-[#a78bfa] sm:text-xs">
+          <p className="font-mono text-[10.5px] tracking-[0.06em] text-zinc-400 sm:text-xs">
             {DATA.description}
           </p>
         </div>
@@ -88,36 +84,49 @@ export default function Page() {
             />
           </div>
 
-          <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] sm:text-[11px]">
-            <span className="ra-gradient-text">[ABOUT ME]</span>
-            <span className="ra-gradient-text">[{DATA.location}]</span>
+          <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400 sm:text-[11px]">
+            <span>[ABOUT ME]</span>
+            <span>[{DATA.location}]</span>
           </div>
 
-          <div className="liquid-glass max-w-xl space-y-2.5 p-5 text-xs leading-[1.6] text-zinc-200 sm:p-6 sm:text-[13px]">
+          <div className="liquid-glass max-w-xl space-y-2.5 p-5 text-left text-xs leading-[1.65] text-zinc-200 sm:p-6 sm:text-[13px]">
             {DATA.summary.split("\n\n").map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
-            <blockquote className="pt-2 font-mono text-[10px] italic leading-snug text-zinc-400 sm:text-[10.5px]">
+            <blockquote className="border-l border-white/20 pl-3 pt-1 font-mono text-[10px] italic leading-snug text-zinc-400 sm:text-[10.5px]">
               &ldquo;The heavens beyond us are enormous beyond comprehension, and the further we penetrate them, the greater will be our human understanding of the great universal purpose, the Divine Will itself.&rdquo;
-              <span className="mt-0.5 block not-italic text-zinc-500">
+              <span className="mt-1 block not-italic text-zinc-500">
                 - Wernher von Braun
               </span>
             </blockquote>
           </div>
 
-          <a
-            href="#experience"
-            className="group inline-flex items-center gap-2 border-b border-white/25 pb-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-200 transition-colors hover:border-[#8b9cf8] hover:text-white"
+          <nav
+            aria-label="Page sections"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400"
           >
-            <span>View Experience</span>
-            <span
-              className="inline-block w-[1ch] text-center text-[#8b9cf8]"
-              aria-hidden="true"
+            <a
+              href="#experience"
+              className="transition-colors hover:text-white"
             >
-              <span className="group-hover:hidden">↵</span>
-              <span className="hidden group-hover:inline">↓</span>
-            </span>
-          </a>
+              [experience]
+            </a>
+            <a
+              href="#projects"
+              className="transition-colors hover:text-white"
+            >
+              [projects]
+            </a>
+            <a
+              href="#education"
+              className="transition-colors hover:text-white"
+            >
+              [academic]
+            </a>
+            <a href="/blog" className="transition-colors hover:text-white">
+              [blog]
+            </a>
+          </nav>
         </div>
 
         <div className="liquid-glass w-full max-w-2xl p-4 sm:p-5">
@@ -225,17 +234,24 @@ export default function Page() {
             title="Tools & Languages"
             svgSrc="/section-tools-languages.svg"
           />
-          <div className="flex flex-wrap justify-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.04em]">
-            {DATA.skills.map((skill) => (
-              <span key={skill} className="ra-gradient-text">
-                [{skill}]
-              </span>
-            ))}
+          <div className="space-y-2.5 text-left font-mono text-[11px] leading-relaxed text-zinc-300">
+            <p>
+              <span className="text-zinc-500">CODE: </span>
+              Python, C/C++, Rust, C#, Java, TypeScript/JavaScript, Verilog, ARM Assembly, Shell
+            </p>
+            <p>
+              <span className="text-zinc-500">ROBOTICS / SIM: </span>
+              Robot Operating System (ROS), Gazebo, OpenCV, YOLO, XML/SDF
+            </p>
+            <p>
+              <span className="text-zinc-500">WEB / CAD / TOOLS: </span>
+              React, Node.js, Docker, Git, Fusion 360, SolidWorks, Siemens NX, LaTeX
+            </p>
           </div>
         </div>
 
         {/* 90s archive telemetry footer */}
-        <footer className="border-t border-white/10 pt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+        <footer className="border-t border-white/15 pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
           LAST UPDATED: {lastUpdated} · EVERETT, WA
         </footer>
       </section>
