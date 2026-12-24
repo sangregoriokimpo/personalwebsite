@@ -358,6 +358,33 @@ export const DATA = {
   ],
 
   projects: [
+    {
+      title: 'GNDM "GUNDAM"',
+      href: "https://github.com/RA-CAELUM/GNDM",
+      dates: "Dec 2026 - Present",
+      active: true,
+      description:
+        "Gunsight Neural Demonstration Model: Teaching robots how to shoot firearms and developing fire control systems. Built on NVIDIA's GR00T-WholeBodyControl G1 sim stack, training PPO policies for a 29-DOF Unitree G1 in MuJoCo-Warp (aimed locomotion across 17 weapon types, stair climbing, parkour, door kicking, and fall recovery) with an ONNX router switching between them across a 47-waypoint multi-story course.",
+      technologies: [
+        "Python",
+        "PyTorch",
+        "MuJoCo-Warp",
+        "mjlab",
+        "RSL-RL",
+        "ONNX",
+        "PPO",
+        "Unitree G1",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/RA-CAELUM/GNDM",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/IRL/classes_thumbnail_breakstuff.png",
+      video: "",
+    },
 {
       title: "Guppy, an Autonomous Underwater Vehicle (AUV)",
       href: "https://github.com/PalouseRobosub/guppy",

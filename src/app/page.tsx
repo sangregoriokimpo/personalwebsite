@@ -163,6 +163,13 @@ export default function Page() {
           categories={
             [
               {
+                id: "gndm",
+                label: 'GNDM "GUNDAM"',
+                period: "Dec 2026 - Present",
+                iconUrls: ["/IRL/classes_thumbnail_breakstuff.png"],
+                projects: DATA.projects.filter((p) => /gndm/i.test(p.title)),
+              },
+              {
                 id: "robosub",
                 label: "Guppy & GNCea",
                 period: "Jan 2025 - Present",
