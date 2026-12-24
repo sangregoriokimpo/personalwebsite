@@ -182,7 +182,7 @@ export default function Page() {
               {
                 id: "f1tenth",
                 label: "F1Tenth",
-                period: "Dec 2025 - Present",
+                period: "Dec 2025 - Feb 2026",
                 iconUrls: ["/car.png"],
                 projects: DATA.projects.filter((p) => /f1tenth/i.test(p.title)),
               },

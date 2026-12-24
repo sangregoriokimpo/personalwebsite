@@ -447,8 +447,8 @@ export const DATA = {
     {
       title: "F1Tenth Algorithms",
       href: "https://github.com/sangregoriokimpo/F1Tenth-Algorithms",
-      dates: "Dec 2025 – Present",
-      active: true,
+      dates: "Dec 2025 - Feb 2026",
+      active: false,
       description:
         "ROS 2 Humble F1Tenth autonomous racing stack for Ackermann vehicles, featuring Follow-the-Gap and wall-following with RGBD + 3D LiDAR perception; supports multi-vehicle racing scenarios and real-time reactive navigation.",
       technologies: [
